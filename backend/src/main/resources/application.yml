@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:ORCL
+    username: system
+    password: 123456
+    driver-class-name: oracle.jdbc.OracleDriver
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    show-sql: false
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    secret: c3VwZXItc2VjdXJlLWNhbXB1cy10cmFkZS1qd3Qta2V5LTIwMjYtc3ByaW5nLWJvb3Q=
+    expiration-hours: 24
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+  database:
+    validation-enabled: true
