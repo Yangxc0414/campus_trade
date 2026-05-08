@@ -323,12 +323,18 @@ DECLARE
                 USER_ID,
                 PRODUCT_ID,
                 RATING,
+                DESCRIPTION_MATCH_SCORE,
+                COMMUNICATION_SCORE,
+                PUNCTUALITY_SCORE,
                 COMMENT_TEXT,
                 REVIEW_TIME
             )
             VALUES (
                 v_user_id,
                 v_product_id,
+                p_rating,
+                p_rating,
+                p_rating,
                 p_rating,
                 p_comment_text,
                 SYSDATE - p_days_ago
@@ -405,6 +411,215 @@ DECLARE
          WHERE PRODUCT_NAME = p_product_name;
     END;
 
+    FUNCTION get_conversation_id(p_buyer_username VARCHAR2, p_product_name VARCHAR2) RETURN NUMBER IS
+        v_conversation_id NUMBER;
+        v_buyer_id NUMBER;
+        v_product_id NUMBER;
+        v_seller_id NUMBER;
+    BEGIN
+        v_buyer_id := get_user_id(p_buyer_username);
+        v_product_id := get_product_id(p_product_name);
+
+        SELECT SELLER_ID
+          INTO v_seller_id
+          FROM PRODUCT
+         WHERE PRODUCT_ID = v_product_id;
+
+        SELECT CONVERSATION_ID
+          INTO v_conversation_id
+          FROM CHAT_CONVERSATION
+         WHERE PRODUCT_ID = v_product_id
+           AND BUYER_ID = v_buyer_id
+           AND SELLER_ID = v_seller_id
+           AND ROWNUM = 1;
+
+        RETURN v_conversation_id;
+    END;
+
+    PROCEDURE ensure_chat_conversation(
+        p_buyer_name    VARCHAR2,
+        p_product_name  VARCHAR2,
+        p_days_ago      NUMBER
+    ) IS
+        v_exists NUMBER;
+        v_buyer_id NUMBER;
+        v_product_id NUMBER;
+        v_seller_id NUMBER;
+    BEGIN
+        v_buyer_id := get_user_id(p_buyer_name);
+        v_product_id := get_product_id(p_product_name);
+
+        SELECT SELLER_ID
+          INTO v_seller_id
+          FROM PRODUCT
+         WHERE PRODUCT_ID = v_product_id;
+
+        SELECT COUNT(*)
+          INTO v_exists
+          FROM CHAT_CONVERSATION
+         WHERE PRODUCT_ID = v_product_id
+           AND BUYER_ID = v_buyer_id
+           AND SELLER_ID = v_seller_id;
+
+        IF v_exists = 0 THEN
+            INSERT INTO CHAT_CONVERSATION (
+                PRODUCT_ID,
+                BUYER_ID,
+                SELLER_ID,
+                CREATE_TIME,
+                LAST_MESSAGE_TIME,
+                LAST_MESSAGE_TYPE,
+                LAST_MESSAGE_PREVIEW,
+                BUYER_UNREAD_COUNT,
+                SELLER_UNREAD_COUNT
+            )
+            VALUES (
+                v_product_id,
+                v_buyer_id,
+                v_seller_id,
+                SYSDATE - p_days_ago,
+                SYSDATE - p_days_ago,
+                'SYSTEM',
+                'Conversation created for product consultation.',
+                0,
+                0
+            );
+        END IF;
+    END;
+
+    PROCEDURE ensure_chat_message(
+        p_buyer_name      VARCHAR2,
+        p_product_name    VARCHAR2,
+        p_sender_name     VARCHAR2,
+        p_message_type    VARCHAR2,
+        p_message_text    VARCHAR2,
+        p_buyer_unread    NUMBER,
+        p_seller_unread   NUMBER,
+        p_days_ago        NUMBER
+    ) IS
+        v_exists NUMBER;
+        v_conversation_id NUMBER;
+        v_sender_id NUMBER;
+        v_product_id NUMBER;
+        v_price NUMBER;
+        v_status VARCHAR2(20);
+        v_category_name VARCHAR2(50);
+        v_message_time DATE;
+        v_preview VARCHAR2(200);
+    BEGIN
+        ensure_chat_conversation(p_buyer_name, p_product_name, p_days_ago);
+        v_conversation_id := get_conversation_id(p_buyer_name, p_product_name);
+        v_sender_id := get_user_id(p_sender_name);
+        v_product_id := get_product_id(p_product_name);
+        v_message_time := SYSDATE - p_days_ago;
+
+        SELECT COUNT(*)
+          INTO v_exists
+          FROM CHAT_MESSAGE
+         WHERE CONVERSATION_ID = v_conversation_id
+           AND SENDER_ID = v_sender_id
+           AND MESSAGE_TYPE = p_message_type
+           AND NVL(MESSAGE_TEXT, '#') = NVL(p_message_text, '#');
+
+        IF p_message_type = 'PRODUCT_CARD' THEN
+            SELECT p.PRICE, p.STATUS, c.CATEGORY_NAME
+              INTO v_price, v_status, v_category_name
+              FROM PRODUCT p
+              JOIN CATEGORY c ON c.CATEGORY_ID = p.CATEGORY_ID
+             WHERE p.PRODUCT_ID = v_product_id;
+            v_preview := '[商品] ' || p_product_name;
+
+            IF v_exists = 0 THEN
+                INSERT INTO CHAT_MESSAGE (
+                    CONVERSATION_ID,
+                    SENDER_ID,
+                    MESSAGE_TYPE,
+                    SHARE_PRODUCT_ID,
+                    SHARE_PRODUCT_NAME,
+                    SHARE_PRODUCT_PRICE,
+                    SHARE_PRODUCT_STATUS,
+                    SHARE_CATEGORY_NAME,
+                    READ_BY_COUNTERPARTY,
+                    CREATE_TIME
+                )
+                VALUES (
+                    v_conversation_id,
+                    v_sender_id,
+                    p_message_type,
+                    v_product_id,
+                    p_product_name,
+                    v_price,
+                    v_status,
+                    v_category_name,
+                    0,
+                    v_message_time
+                );
+            END IF;
+        ELSE
+            v_preview := SUBSTR(NVL(p_message_text, p_message_type), 1, 200);
+
+            IF v_exists = 0 THEN
+                INSERT INTO CHAT_MESSAGE (
+                    CONVERSATION_ID,
+                    SENDER_ID,
+                    MESSAGE_TYPE,
+                    MESSAGE_TEXT,
+                    READ_BY_COUNTERPARTY,
+                    CREATE_TIME
+                )
+                VALUES (
+                    v_conversation_id,
+                    v_sender_id,
+                    p_message_type,
+                    p_message_text,
+                    0,
+                    v_message_time
+                );
+            END IF;
+        END IF;
+
+        UPDATE CHAT_CONVERSATION
+           SET LAST_MESSAGE_TIME = v_message_time,
+               LAST_MESSAGE_TYPE = p_message_type,
+               LAST_MESSAGE_PREVIEW = v_preview,
+               LAST_SENDER_ID = v_sender_id,
+               BUYER_UNREAD_COUNT = p_buyer_unread,
+               SELLER_UNREAD_COUNT = p_seller_unread
+         WHERE CONVERSATION_ID = v_conversation_id;
+    END;
+
+    PROCEDURE mark_chat_read(
+        p_buyer_name    VARCHAR2,
+        p_product_name  VARCHAR2,
+        p_reader_name   VARCHAR2,
+        p_days_ago      NUMBER
+    ) IS
+        v_conversation_id NUMBER;
+        v_reader_id NUMBER;
+        v_buyer_id NUMBER;
+    BEGIN
+        v_conversation_id := get_conversation_id(p_buyer_name, p_product_name);
+        v_reader_id := get_user_id(p_reader_name);
+        v_buyer_id := get_user_id(p_buyer_name);
+
+        UPDATE CHAT_MESSAGE
+           SET READ_BY_COUNTERPARTY = 1,
+               READ_TIME = SYSDATE - p_days_ago
+         WHERE CONVERSATION_ID = v_conversation_id
+           AND SENDER_ID <> v_reader_id
+           AND NVL(READ_BY_COUNTERPARTY, 0) = 0;
+
+        IF v_reader_id = v_buyer_id THEN
+            UPDATE CHAT_CONVERSATION
+               SET BUYER_UNREAD_COUNT = 0
+             WHERE CONVERSATION_ID = v_conversation_id;
+        ELSE
+            UPDATE CHAT_CONVERSATION
+               SET SELLER_UNREAD_COUNT = 0
+             WHERE CONVERSATION_ID = v_conversation_id;
+        END IF;
+    END;
+
 BEGIN
     SELECT PASSWORD
       INTO v_default_password
@@ -416,65 +631,68 @@ BEGIN
     ensure_user('buyer_alice',    'buyer_alice@campus.local',    '13600000003', 'USER', 26);
     ensure_user('buyer_bob',      'buyer_bob@campus.local',      '13600000004', 'USER', 24);
 
-    ensure_product('Python Crash Course Used', 'Clean pages with highlighted key sections for exam review.', 35.00, 'seller_books',   1, c_product_on_sale,  'Approved for listing.',            12);
-    ensure_product('Desk Lamp for Dorm',       'Three light modes and stable base for late-night study.',    45.00, 'seller_books',   3, c_product_sold,     'Completed order.',                  11);
-    ensure_product('Logitech Silent Mouse',    'Quiet clicks and reliable wireless connection.',              89.00, 'seller_digital', 2, c_product_sold,     'Completed order.',                  10);
-    ensure_product('Dorm Warm Jacket',         'Size L and still in good condition for winter use.',         158.00, 'seller_digital', 4, c_product_sold,     'Paid order waiting confirmation.',   9);
-    ensure_product('Xiaomi Power Bank 10000',  'Battery health is good and dual-port output works well.',    55.00, 'student',        2, c_product_sold,     'Order created and waiting payment.', 8);
-    ensure_product('Foldable Storage Box',     'Useful for dorm moving and daily storage.',                   22.00, 'seller_books',   3, c_product_offline,  'Reported and taken offline.',        7);
-    ensure_product('Camera Tripod Kit',        'Stable for club events and outdoor shooting.',                68.00, 'buyer_bob',      2, c_product_pending,  'Waiting admin review.',              6);
-    ensure_product('Mini Rice Cooker',         'Compact and suitable for simple dorm cooking.',               96.00, 'seller_digital', 3, c_product_on_sale,  'Approved for listing.',              5);
-    ensure_product('Data Structures Notes',    'Sorted chapter notes with clear summary tables.',             18.00, 'buyer_alice',    1, c_product_on_sale,  'Approved for listing.',              4);
-    ensure_product('Stainless Kettle',         'Heats fast and works well in the shared pantry.',             32.00, 'seller_digital', 3, c_product_on_sale,  'Approved for listing.',              3);
-    ensure_product('Old Lab Coat',             'Needs clearer photos and size details before sale.',          15.00, 'buyer_bob',      4, c_product_rejected, 'Rejected due to incomplete info.',   2);
-    ensure_product('Bluetooth Speaker Mini',   'Small speaker with clear sound and decent battery life.',     48.00, 'student',        2, c_product_sold,     'Completed order.',                  1);
+    ensure_product('二手 Python 入门教材', '书页整体整洁，重点章节有少量划线，适合期末复习和入门自学。',         35.00, 'seller_books',   1, c_product_on_sale,  '审核通过，已上架。',               12);
+    ensure_product('宿舍三档护眼台灯',       '三档亮度可调，底座稳固，适合晚自习和宿舍床头使用。',                 45.00, 'seller_books',   3, c_product_sold,     '订单已完成。',                     11);
+    ensure_product('罗技静音无线鼠标',       '按键声音轻，连接稳定，日常上课和图书馆使用都很方便。',               89.00, 'seller_digital', 2, c_product_sold,     '订单已完成。',                     10);
+    ensure_product('加厚保暖棉服外套',       'L 码，冬天穿着保暖性不错，整体成色正常，没有明显破损。',             158.00, 'seller_digital', 4, c_product_sold,     '订单已支付，等待买家确认。',        9);
+    ensure_product('小米 10000mAh 充电宝',   '电池健康度正常，双口输出可用，日常给手机和平板补电没有问题。',       55.00, 'student',        2, c_product_sold,     '订单已创建，等待买家付款。',        8);
+    ensure_product('可折叠宿舍收纳箱',       '适合搬宿舍和日常收纳衣物杂物，不用时可以折叠收起。',                 22.00, 'seller_books',   3, c_product_offline,  '举报核实通过，商品已下架。',        7);
+    ensure_product('相机三脚架套装',         '支撑稳定，适合社团活动拍摄和日常户外取景，目前等待管理员审核。',       68.00, 'buyer_bob',      2, c_product_pending,  '等待管理员审核。',                 6);
+    ensure_product('迷你宿舍电饭煲',         '体积小巧，适合宿舍简单做饭，煮粥和热饭都比较方便。',                 96.00, 'seller_digital', 3, c_product_on_sale,  '审核通过，已上架。',               5);
+    ensure_product('数据结构复习笔记',       '按章节整理了重点和常考题，适合平时复习和考前快速回顾。',             18.00, 'buyer_alice',    1, c_product_on_sale,  '审核通过，已上架。',               4);
+    ensure_product('不锈钢烧水壶',           '加热速度快，放在公共茶水间或宿舍使用都比较顺手。',                   32.00, 'seller_digital', 3, c_product_on_sale,  '审核通过，已上架。',               3);
+    ensure_product('旧实验服',               '尺码和细节照片说明还不够完整，补充后更适合再次提交审核。',             15.00, 'buyer_bob',      4, c_product_rejected, '信息不完整，审核未通过。',          2);
+    ensure_product('迷你蓝牙音箱',           '体积小巧，声音清晰，日常听歌和宿舍使用的续航表现都不错。',             48.00, 'student',        2, c_product_sold,     '订单已完成。',                     1);
 
-    ensure_product_log('Python Crash Course Used', 'seller_books',   'CREATE',          NULL,              c_product_pending,  'Created by seller and submitted.',      12.0);
-    ensure_product_log('Python Crash Course Used', 'admin',          'AUDIT',           c_product_pending, c_product_on_sale,  'Approved for listing.',                  11.8);
-    ensure_product_log('Python Crash Course Used', 'student',        'ORDER_CREATED',   c_product_on_sale, c_product_sold,     'Reserved by order creation.',            2.0);
-    ensure_product_log('Python Crash Course Used', 'student',        'ORDER_CANCELLED', c_product_sold,    c_product_on_sale,  'Cancelled order and returned to sale.',  1.9);
+    ensure_product_log('二手 Python 入门教材', 'seller_books',   'CREATE',          NULL,              c_product_pending,  '卖家已提交商品，等待审核。',             12.0);
+    ensure_product_log('二手 Python 入门教材', 'admin',          'AUDIT',           c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    11.8);
+    ensure_product_log('二手 Python 入门教材', 'student',        'ORDER_CREATED',   c_product_on_sale, c_product_on_sale,  '订单创建后已锁定库存。',                2.0);
+    ensure_product_log('二手 Python 入门教材', 'student',        'ORDER_CANCELLED', c_product_on_sale, c_product_on_sale,  '订单取消，已释放锁定库存。',            1.9);
 
-    ensure_product_log('Desk Lamp for Dorm',      'seller_books',   'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',      11.0);
-    ensure_product_log('Desk Lamp for Dorm',      'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                  10.9);
-    ensure_product_log('Desk Lamp for Dorm',      'student',        'ORDER_CREATED', c_product_on_sale, c_product_sold,     'Ordered by buyer.',                      6.1);
+    ensure_product_log('宿舍三档护眼台灯',      'seller_books',   'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',             11.0);
+    ensure_product_log('宿舍三档护眼台灯',      'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    10.9);
+    ensure_product_log('宿舍三档护眼台灯',      'student',        'ORDER_CREATED', c_product_on_sale, c_product_on_sale,  '订单创建后已锁定库存。',                6.1);
+    ensure_product_log('宿舍三档护眼台灯',      'student',        'ORDER_COMPLETED', c_product_on_sale, c_product_sold,   '交易完成，单件商品已售出。',            6.0);
 
-    ensure_product_log('Logitech Silent Mouse',   'seller_digital', 'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',      10.0);
-    ensure_product_log('Logitech Silent Mouse',   'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                   9.9);
-    ensure_product_log('Logitech Silent Mouse',   'buyer_alice',    'ORDER_CREATED', c_product_on_sale, c_product_sold,     'Ordered by buyer.',                       5.1);
+    ensure_product_log('罗技静音无线鼠标',      'seller_digital', 'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',             10.0);
+    ensure_product_log('罗技静音无线鼠标',      'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                     9.9);
+    ensure_product_log('罗技静音无线鼠标',      'buyer_alice',    'ORDER_CREATED', c_product_on_sale, c_product_on_sale,  '订单创建后已锁定库存。',                5.1);
+    ensure_product_log('罗技静音无线鼠标',      'buyer_alice',    'ORDER_COMPLETED', c_product_on_sale, c_product_sold,   '交易完成，单件商品已售出。',            5.0);
 
-    ensure_product_log('Dorm Warm Jacket',        'seller_digital', 'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       9.0);
-    ensure_product_log('Dorm Warm Jacket',        'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                   8.9);
-    ensure_product_log('Dorm Warm Jacket',        'buyer_bob',      'ORDER_CREATED', c_product_on_sale, c_product_sold,     'Ordered by buyer.',                       4.1);
+    ensure_product_log('加厚保暖棉服外套',      'seller_digital', 'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              9.0);
+    ensure_product_log('加厚保暖棉服外套',      'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                     8.9);
+    ensure_product_log('加厚保暖棉服外套',      'buyer_bob',      'ORDER_CREATED', c_product_on_sale, c_product_on_sale,  '订单创建后已锁定库存。',                4.1);
 
-    ensure_product_log('Xiaomi Power Bank 10000', 'student',        'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       8.0);
-    ensure_product_log('Xiaomi Power Bank 10000', 'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                   7.9);
-    ensure_product_log('Xiaomi Power Bank 10000', 'admin',          'ORDER_CREATED', c_product_on_sale, c_product_sold,     'Ordered by buyer.',                       3.1);
+    ensure_product_log('小米 10000mAh 充电宝',   'student',        'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              8.0);
+    ensure_product_log('小米 10000mAh 充电宝',   'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                     7.9);
+    ensure_product_log('小米 10000mAh 充电宝',   'admin',          'ORDER_CREATED', c_product_on_sale, c_product_on_sale,  '订单创建后已锁定库存。',                3.1);
 
-    ensure_product_log('Foldable Storage Box',    'seller_books',   'CREATE',          NULL,              c_product_pending,  'Created by seller and submitted.',      7.0);
-    ensure_product_log('Foldable Storage Box',    'admin',          'AUDIT',           c_product_pending, c_product_on_sale,  'Approved for listing.',                  6.9);
-    ensure_product_log('Foldable Storage Box',    'admin',          'REPORT_APPROVED', c_product_on_sale, c_product_offline,  'Reported item was taken offline.',       1.1);
+    ensure_product_log('可折叠宿舍收纳箱',      'seller_books',   'CREATE',          NULL,              c_product_pending,  '卖家已提交商品，等待审核。',             7.0);
+    ensure_product_log('可折叠宿舍收纳箱',      'admin',          'AUDIT',           c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    6.9);
+    ensure_product_log('可折叠宿舍收纳箱',      'admin',          'REPORT_APPROVED', c_product_on_sale, c_product_offline,  '举报通过，商品已下架处理。',            1.1);
 
-    ensure_product_log('Camera Tripod Kit',       'buyer_bob',      'CREATE',        NULL,              c_product_pending,  'Waiting admin review.',                  6.0);
+    ensure_product_log('相机三脚架套装',        'buyer_bob',      'CREATE',        NULL,              c_product_pending,  '等待管理员审核。',                      6.0);
 
-    ensure_product_log('Mini Rice Cooker',        'seller_digital', 'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       5.0);
-    ensure_product_log('Mini Rice Cooker',        'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                  4.9);
+    ensure_product_log('迷你宿舍电饭煲',        'seller_digital', 'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              5.0);
+    ensure_product_log('迷你宿舍电饭煲',        'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    4.9);
 
-    ensure_product_log('Data Structures Notes',   'buyer_alice',    'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       4.0);
-    ensure_product_log('Data Structures Notes',   'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                  3.9);
+    ensure_product_log('数据结构复习笔记',      'buyer_alice',    'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              4.0);
+    ensure_product_log('数据结构复习笔记',      'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    3.9);
 
-    ensure_product_log('Stainless Kettle',        'seller_digital', 'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       3.0);
-    ensure_product_log('Stainless Kettle',        'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                  2.9);
+    ensure_product_log('不锈钢烧水壶',          'seller_digital', 'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              3.0);
+    ensure_product_log('不锈钢烧水壶',          'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    2.9);
 
-    ensure_product_log('Old Lab Coat',            'buyer_bob',      'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       2.0);
-    ensure_product_log('Old Lab Coat',            'admin',          'AUDIT',         c_product_pending, c_product_rejected, 'Rejected due to incomplete info.',       1.9);
+    ensure_product_log('旧实验服',              'buyer_bob',      'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              2.0);
+    ensure_product_log('旧实验服',              'admin',          'AUDIT',         c_product_pending, c_product_rejected, '信息不完整，审核未通过。',              1.9);
 
-    ensure_product_log('Bluetooth Speaker Mini',  'student',        'CREATE',        NULL,              c_product_pending,  'Created by seller and submitted.',       1.5);
-    ensure_product_log('Bluetooth Speaker Mini',  'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  'Approved for listing.',                  1.4);
-    ensure_product_log('Bluetooth Speaker Mini',  'buyer_bob',      'ORDER_CREATED', c_product_on_sale, c_product_sold,     'Ordered by buyer.',                      0.9);
+    ensure_product_log('迷你蓝牙音箱',          'student',        'CREATE',        NULL,              c_product_pending,  '卖家已提交商品，等待审核。',              1.5);
+    ensure_product_log('迷你蓝牙音箱',          'admin',          'AUDIT',         c_product_pending, c_product_on_sale,  '审核通过，已上架。',                    1.4);
+    ensure_product_log('迷你蓝牙音箱',          'buyer_bob',      'ORDER_CREATED', c_product_on_sale, c_product_on_sale,  '订单创建后已锁定库存。',                0.9);
+    ensure_product_log('迷你蓝牙音箱',          'buyer_bob',      'ORDER_COMPLETED', c_product_on_sale, c_product_sold,   '交易完成，单件商品已售出。',            0.8);
 
     ensure_notice(
-        'Campus trade test accounts',
-        'Use admin/123456 for the admin console. Use student/123456, seller_books/123456, buyer_alice/123456 and buyer_bob/123456 to test different user flows.',
+        '校园集市测试账号',
+        '管理员端可使用 admin/123456 登录；普通流程可使用 student/123456、seller_books/123456、buyer_alice/123456 和 buyer_bob/123456 进行体验。',
         'NOTICE',
         'ACTIVE',
         1,
@@ -483,8 +701,8 @@ BEGIN
     );
 
     ensure_notice(
-        'Fresh demo data loaded',
-        'Products, orders, reviews, reports and order logs were inserted into Oracle 11g. You can now test filters, product details, order state changes and admin statistics directly.',
+        '演示数据已加载',
+        '商品、订单、评价、举报和订单日志演示数据已写入 Oracle 11g，现在可以直接体验筛选、商品详情、订单状态流转和管理员统计功能。',
         'NOTICE',
         'ACTIVE',
         0,
@@ -492,52 +710,80 @@ BEGIN
         0.4
     );
 
-    ensure_order('student',     'Desk Lamp for Dorm',      1,  45.00, c_order_finished, 6.2);
-    ensure_order('buyer_alice', 'Logitech Silent Mouse',   1,  89.00, c_order_finished, 5.2);
-    ensure_order('buyer_bob',   'Dorm Warm Jacket',        1, 158.00, c_order_paid,     4.2);
-    ensure_order('admin',       'Xiaomi Power Bank 10000', 1,  55.00, c_order_pending,  3.2);
-    ensure_order('student',     'Python Crash Course Used',1,  35.00, c_order_cancelled,2.2);
-    ensure_order('buyer_bob',   'Bluetooth Speaker Mini',  1,  48.00, c_order_finished, 1.2);
+    ensure_order('student',     '宿舍三档护眼台灯',      1,  45.00, c_order_finished, 6.2);
+    ensure_order('buyer_alice', '罗技静音无线鼠标',      1,  89.00, c_order_finished, 5.2);
+    ensure_order('buyer_bob',   '加厚保暖棉服外套',      1, 158.00, c_order_paid,     4.2);
+    ensure_order('admin',       '小米 10000mAh 充电宝', 1,  55.00, c_order_pending,  3.2);
+    ensure_order('student',     '二手 Python 入门教材',  1,  35.00, c_order_cancelled,2.2);
+    ensure_order('buyer_bob',   '迷你蓝牙音箱',          1,  48.00, c_order_finished, 1.2);
 
-    ensure_order_log('student',     'Desk Lamp for Dorm',      'student',     'CREATE',   NULL,            c_order_pending,   'Order submitted.',              6.20);
-    ensure_order_log('student',     'Desk Lamp for Dorm',      'student',     'PAY',      c_order_pending, c_order_paid,      'Payment completed.',            6.15);
-    ensure_order_log('student',     'Desk Lamp for Dorm',      'student',     'COMPLETE', c_order_paid,    c_order_finished,  'Buyer confirmed completion.',   6.05);
+    ensure_order_log('student',     '宿舍三档护眼台灯',      'student',     'CREATE',   NULL,            c_order_pending,   '订单已提交。',                   6.20);
+    ensure_order_log('student',     '宿舍三档护眼台灯',      'student',     'PAY',      c_order_pending, c_order_paid,      '买家已付款。',                   6.15);
+    ensure_order_log('student',     '宿舍三档护眼台灯',      'student',     'COMPLETE', c_order_paid,    c_order_finished,  '买家已确认收货。',               6.05);
 
-    ensure_order_log('buyer_alice', 'Logitech Silent Mouse',   'buyer_alice', 'CREATE',   NULL,            c_order_pending,   'Order submitted.',              5.20);
-    ensure_order_log('buyer_alice', 'Logitech Silent Mouse',   'buyer_alice', 'PAY',      c_order_pending, c_order_paid,      'Payment completed.',            5.15);
-    ensure_order_log('buyer_alice', 'Logitech Silent Mouse',   'buyer_alice', 'COMPLETE', c_order_paid,    c_order_finished,  'Buyer confirmed completion.',   5.05);
+    ensure_order_log('buyer_alice', '罗技静音无线鼠标',      'buyer_alice', 'CREATE',   NULL,            c_order_pending,   '订单已提交。',                   5.20);
+    ensure_order_log('buyer_alice', '罗技静音无线鼠标',      'buyer_alice', 'PAY',      c_order_pending, c_order_paid,      '买家已付款。',                   5.15);
+    ensure_order_log('buyer_alice', '罗技静音无线鼠标',      'buyer_alice', 'COMPLETE', c_order_paid,    c_order_finished,  '买家已确认收货。',               5.05);
 
-    ensure_order_log('buyer_bob',   'Dorm Warm Jacket',        'buyer_bob',   'CREATE',   NULL,            c_order_pending,   'Order submitted.',              4.20);
-    ensure_order_log('buyer_bob',   'Dorm Warm Jacket',        'buyer_bob',   'PAY',      c_order_pending, c_order_paid,      'Payment completed.',            4.10);
+    ensure_order_log('buyer_bob',   '加厚保暖棉服外套',      'buyer_bob',   'CREATE',   NULL,            c_order_pending,   '订单已提交。',                   4.20);
+    ensure_order_log('buyer_bob',   '加厚保暖棉服外套',      'buyer_bob',   'PAY',      c_order_pending, c_order_paid,      '买家已付款。',                   4.10);
 
-    ensure_order_log('admin',       'Xiaomi Power Bank 10000', 'admin',       'CREATE',   NULL,            c_order_pending,   'Order submitted and waiting payment.', 3.20);
+    ensure_order_log('admin',       '小米 10000mAh 充电宝', 'admin',       'CREATE',   NULL,            c_order_pending,   '订单已提交，等待付款。',         3.20);
 
-    ensure_order_log('student',     'Python Crash Course Used','student',     'CREATE',   NULL,            c_order_pending,   'Order submitted.',              2.20);
-    ensure_order_log('student',     'Python Crash Course Used','student',     'CANCEL',   c_order_pending, c_order_cancelled, 'Order cancelled by buyer.',     2.05);
+    ensure_order_log('student',     '二手 Python 入门教材',  'student',     'CREATE',   NULL,            c_order_pending,   '订单已提交。',                   2.20);
+    ensure_order_log('student',     '二手 Python 入门教材',  'student',     'CANCEL',   c_order_pending, c_order_cancelled, '买家已取消订单。',               2.05);
 
-    ensure_order_log('buyer_bob',   'Bluetooth Speaker Mini',  'buyer_bob',   'CREATE',   NULL,            c_order_pending,   'Order submitted.',              1.20);
-    ensure_order_log('buyer_bob',   'Bluetooth Speaker Mini',  'buyer_bob',   'PAY',      c_order_pending, c_order_paid,      'Payment completed.',            1.10);
-    ensure_order_log('buyer_bob',   'Bluetooth Speaker Mini',  'buyer_bob',   'COMPLETE', c_order_paid,    c_order_finished,  'Buyer confirmed completion.',   1.00);
+    ensure_order_log('buyer_bob',   '迷你蓝牙音箱',          'buyer_bob',   'CREATE',   NULL,            c_order_pending,   '订单已提交。',                   1.20);
+    ensure_order_log('buyer_bob',   '迷你蓝牙音箱',          'buyer_bob',   'PAY',      c_order_pending, c_order_paid,      '买家已付款。',                   1.10);
+    ensure_order_log('buyer_bob',   '迷你蓝牙音箱',          'buyer_bob',   'COMPLETE', c_order_paid,    c_order_finished,  '买家已确认收货。',               1.00);
 
-    ensure_review('student',     'Desk Lamp for Dorm',     4, 'Lamp is stable and exactly as described.',    5.9);
-    ensure_review('buyer_alice', 'Logitech Silent Mouse',  5, 'Mouse feels great and works quietly.',        4.9);
-    ensure_review('buyer_bob',   'Bluetooth Speaker Mini', 5, 'Sound is clear and battery life is solid.',   0.8);
+    ensure_review('student',     '宿舍三档护眼台灯',     4, '台灯亮度稳定，和描述基本一致。',                 5.9);
+    ensure_review('buyer_alice', '罗技静音无线鼠标',    5, '鼠标手感不错，点击基本没有噪音。',               4.9);
+    ensure_review('buyer_bob',   '迷你蓝牙音箱',        5, '音质清晰，续航表现也比较稳定。',                 0.8);
 
-    ensure_report('buyer_bob', 'Python Crash Course Used', 'Item description may not fully match the actual condition. Please verify.', c_report_pending,  NULL,                                             0.6, NULL);
-    ensure_report('student',   'Foldable Storage Box',    'Listing photos were inconsistent with the stated condition.',                 c_report_resolved, 'Issue confirmed and item taken offline for correction.', 1.3, 1.1);
+    ensure_report('buyer_bob', '二手 Python 入门教材', '商品描述和实际成色可能不完全一致，建议进一步核实。', c_report_pending,  NULL,                                   0.6, NULL);
+    ensure_report('student',   '可折叠宿舍收纳箱',   '商品图片与描述中的成色说明存在不一致。',             c_report_resolved, '问题属实，商品已下架并通知卖家整改。', 1.3, 1.1);
 
-    force_product_state('Python Crash Course Used',  c_product_on_sale,  'Cancelled order and product is listed again.');
-    force_product_state('Desk Lamp for Dorm',        c_product_sold,     'Completed order.');
-    force_product_state('Logitech Silent Mouse',     c_product_sold,     'Completed order.');
-    force_product_state('Dorm Warm Jacket',          c_product_sold,     'Paid order waiting confirmation.');
-    force_product_state('Xiaomi Power Bank 10000',   c_product_sold,     'Order created and waiting payment.');
-    force_product_state('Foldable Storage Box',      c_product_offline,  'Reported and taken offline.');
-    force_product_state('Camera Tripod Kit',         c_product_pending,  'Waiting admin review.');
-    force_product_state('Mini Rice Cooker',          c_product_on_sale,  'Approved for listing.');
-    force_product_state('Data Structures Notes',     c_product_on_sale,  'Approved for listing.');
-    force_product_state('Stainless Kettle',          c_product_on_sale,  'Approved for listing.');
-    force_product_state('Old Lab Coat',              c_product_rejected, 'Rejected due to incomplete info.');
-    force_product_state('Bluetooth Speaker Mini',    c_product_sold,     'Completed order.');
+    ensure_chat_message('buyer_alice', '不锈钢烧水壶', 'buyer_alice', 'PRODUCT_CARD', NULL, 0, 1, 0.55);
+    ensure_chat_message('buyer_alice', '不锈钢烧水壶', 'buyer_alice', 'TEXT', '你好，这个烧水壶现在还在吗？', 0, 2, 0.53);
+    ensure_chat_message('buyer_alice', '不锈钢烧水壶', 'seller_digital', 'TEXT', '在的，功能正常，今晚可以在宿舍楼下当面看。', 1, 0, 0.50);
+    mark_chat_read('buyer_alice', '不锈钢烧水壶', 'seller_digital', 0.49);
+
+    ensure_chat_message('student', '二手 Python 入门教材', 'student', 'PRODUCT_CARD', NULL, 0, 1, 0.35);
+    ensure_chat_message('student', '二手 Python 入门教材', 'student', 'TEXT', '你好，这本教材还在吗？价格还能再便宜一点吗？', 0, 2, 0.33);
+
+    force_product_state('二手 Python 入门教材',   c_product_on_sale,  '订单已取消，商品重新恢复上架。');
+    force_product_state('宿舍三档护眼台灯',       c_product_sold,     '订单已完成。');
+    force_product_state('罗技静音无线鼠标',       c_product_sold,     '订单已完成。');
+    force_product_state('加厚保暖棉服外套',       c_product_on_sale,  '库存已锁定，等待订单完成。');
+    force_product_state('小米 10000mAh 充电宝',  c_product_on_sale,  '库存已锁定，等待买家付款。');
+    force_product_state('可折叠宿舍收纳箱',       c_product_offline,  '举报核实通过，商品已下架。');
+    force_product_state('相机三脚架套装',         c_product_pending,  '等待管理员审核。');
+    force_product_state('迷你宿舍电饭煲',         c_product_on_sale,  '审核通过，已上架。');
+    force_product_state('数据结构复习笔记',       c_product_on_sale,  '审核通过，已上架。');
+    force_product_state('不锈钢烧水壶',           c_product_on_sale,  '审核通过，已上架。');
+    force_product_state('旧实验服',               c_product_rejected, '信息不完整，审核未通过。');
+    force_product_state('迷你蓝牙音箱',           c_product_sold,     '订单已完成。');
+
+    UPDATE PRODUCT
+       SET TOTAL_QUANTITY = 1,
+           SOLD_QUANTITY = 0,
+           RESERVED_QUANTITY = 0;
+
+    UPDATE PRODUCT
+       SET SOLD_QUANTITY = 1
+     WHERE PRODUCT_NAME IN (
+        '宿舍三档护眼台灯',
+        '罗技静音无线鼠标',
+        '迷你蓝牙音箱'
+     );
+
+    UPDATE PRODUCT
+       SET RESERVED_QUANTITY = 1
+     WHERE PRODUCT_NAME IN (
+        '加厚保暖棉服外套',
+        '小米 10000mAh 充电宝'
+     );
 
     COMMIT;
 END;

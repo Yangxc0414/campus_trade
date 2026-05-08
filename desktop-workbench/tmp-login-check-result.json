@@ -1,0 +1,63 @@
+{
+  "success": false,
+  "error": "Timeout waiting for ops workbench",
+  "href": "http://127.0.0.1:5174/#/",
+  "hash": "#/",
+  "title": "frontend",
+  "feedback": "",
+  "body": "CT\nCampus Trade\n校园二手交易平台\n搜索\n首页\n登录 / 注册\n\nCAMPUS TRADING HUB\n\n校园闲置出售和求购都能在这里完成。\n\n这版首页把搜索、分类、出售/求购切换和排序都放在最前面。你既可以找别人正在卖的，也可以直接看谁在发“我想收”。\n\n出售单与求购单并行\n管理员审核\n商品咨询消息中心\n发布出售 / 求购\n9\n当前结果数\n5\n平台分类\n4\n公告条数\n\nSEARCH FIRST\n\n先搜内容，再看匹配的出售和求购\n\n首页默认支持关键词、分类、发布类型和排序。更细的状态筛选仍保留在“我的发布”和管理员视角下。\n\n只看我的发布\n更多条件\n恢复默认\n全部类型\n出售\n求购\n分类\n全部分类\n电子产品\n服装\n生活用品\n书籍\n运动器材与健身\n排序方式\n按发布时间\n按价格\n按名称\n按评分\n排序方向\n降序\n升序\n\nMARKETPLACE\n\n出售 / 求购广场\n\n现在同一入口会同时展示出售单和求购单。你可以按类型切换，也可以直接看混合结果。\n\n9 条发布\n4 列\n全部分类\n全部类型\n按发布时间 · 降序\n书籍\ndo\n出售\n在售\n书籍\n2026/04/14 23:01\ndouble_click_order_test_0414230125\n\ndouble click order test\n\n¥12.50\n价格\n发布者 seller_books · 历史评分 4.0 · 1条评价\n剩余 3 / 3 件\n查看详情\n电子产品\n想收\n求购\n在售\n电子产品\n2026/03/23 18:30\n想收罗技 G304 无线鼠标\n\n想收一只功能正常的罗技 G304，无明显双击，最好带接收器。工作日晚上可在学校南门或食堂门口面交。\n\n¥79.00\n期望价\n发布者 zhangsan_seller_a · 历史评分 5.0 · 1条评价\n单件求购\n查看详情\n书籍\n四六\n出售\n在售\n书籍\n202",
+  "authStored": "",
+  "consoleMessages": [
+    {
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "line": 2,
+      "sourceId": "node:electron/js2c/sandbox_bundle"
+    }
+  ],
+  "loadFailures": [],
+  "networkEvents": [
+    {
+      "url": "http://127.0.0.1:5174/#/auth?redirect=%2Fops-workbench",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    },
+    {
+      "url": "http://127.0.0.1:5174/assets/index-uAYa3yfQ.css",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    },
+    {
+      "url": "http://127.0.0.1:5174/assets/index-DFwgUHES.js",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    },
+    {
+      "url": "http://127.0.0.1:5174/api/categories",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    },
+    {
+      "url": "http://127.0.0.1:5174/api/notices",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    },
+    {
+      "url": "http://127.0.0.1:5174/api/products?sortBy=createTime&sortDir=desc",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    },
+    {
+      "url": "http://127.0.0.1:5174/api/products/16/image",
+      "method": "GET",
+      "statusCode": 200,
+      "error": "net::OK"
+    }
+  ]
+}

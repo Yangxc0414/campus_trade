@@ -1,6 +1,7 @@
 package com.campus.trade.controller;
 
 import com.campus.trade.dto.AdminDtos;
+import com.campus.trade.dto.DatabaseDtos;
 import com.campus.trade.dto.NoticeDtos;
 import com.campus.trade.dto.OrderDtos;
 import com.campus.trade.dto.ProductDtos;
@@ -9,6 +10,7 @@ import com.campus.trade.dto.UserDtos;
 import com.campus.trade.model.UserInfo;
 import com.campus.trade.service.AdminDataService;
 import com.campus.trade.service.NoticeService;
+import com.campus.trade.service.OracleFeatureService;
 import com.campus.trade.service.OrderService;
 import com.campus.trade.service.ProductService;
 import com.campus.trade.service.ReportService;
@@ -21,6 +23,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -51,6 +54,7 @@ public class AdminController {
     private final StatsService statsService;
     private final NoticeService noticeService;
     private final AdminDataService adminDataService;
+    private final OracleFeatureService oracleFeatureService;
 
     @GetMapping("/dashboard")
     public AdminDtos.DashboardView dashboard() {
@@ -61,8 +65,10 @@ public class AdminController {
     public List<UserDtos.UserProfile> users(@RequestParam(required = false) String keyword,
                                             @RequestParam(required = false) String role,
                                             @RequestParam(required = false) String sortBy,
-                                            @RequestParam(required = false) String sortDir) {
-        return userService.listUsers(keyword, role, sortBy, sortDir);
+                                            @RequestParam(required = false) String sortDir,
+                                            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return userService.listUsers(keyword, role, sortBy, sortDir, startTime, endTime);
     }
 
     @GetMapping("/users/{userId}/trade-summary")
@@ -82,8 +88,10 @@ public class AdminController {
                                                   @RequestParam(required = false) Long categoryId,
                                                   @RequestParam(required = false) String status,
                                                   @RequestParam(required = false) String sortBy,
-                                                  @RequestParam(required = false) String sortDir) {
-        return productService.adminProducts(keyword, categoryId, status, sortBy, sortDir);
+                                                  @RequestParam(required = false) String sortDir,
+                                                  @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                                  @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return productService.adminProducts(keyword, categoryId, status, sortBy, sortDir, startTime, endTime);
     }
 
     @PutMapping("/products/{productId}/status")
@@ -93,20 +101,30 @@ public class AdminController {
         return productService.adminUpdateStatus(productId, request, currentUser);
     }
 
+    @DeleteMapping("/products/{productId}")
+    public void deleteProduct(@PathVariable Long productId,
+                              @AuthenticationPrincipal UserInfo currentUser) {
+        productService.adminDeleteProduct(productId, currentUser);
+    }
+
     @GetMapping("/orders")
     public List<OrderDtos.OrderView> orders(@RequestParam(required = false) String keyword,
                                             @RequestParam(required = false) String status,
                                             @RequestParam(required = false) String sortBy,
-                                            @RequestParam(required = false) String sortDir) {
-        return orderService.allOrders(keyword, status, sortBy, sortDir);
+                                            @RequestParam(required = false) String sortDir,
+                                            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return orderService.allOrders(keyword, status, sortBy, sortDir, startTime, endTime);
     }
 
     @GetMapping("/reports")
     public List<ReportDtos.ReportView> reports(@RequestParam(required = false) String keyword,
                                                @RequestParam(required = false) String status,
                                                @RequestParam(required = false) String sortBy,
-                                               @RequestParam(required = false) String sortDir) {
-        return reportService.listReports(keyword, status, sortBy, sortDir);
+                                               @RequestParam(required = false) String sortDir,
+                                               @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                               @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return reportService.listReports(keyword, status, sortBy, sortDir, startTime, endTime);
     }
 
     @PutMapping("/reports/{reportId}/process")
@@ -153,12 +171,24 @@ public class AdminController {
         return statsService.categorySales();
     }
 
+    @GetMapping("/database/oracle-features")
+    public DatabaseDtos.OracleFeatureStatus oracleFeatures() {
+        return oracleFeatureService.oracleFeatureStatus();
+    }
+
+    @PostMapping("/database/refresh-trade-snapshot")
+    public void refreshTradeSnapshot() {
+        oracleFeatureService.refreshTradeSnapshotNow();
+    }
+
     @GetMapping("/export/users")
     public ResponseEntity<byte[]> exportUsers(@RequestParam(required = false) String keyword,
                                               @RequestParam(required = false) String role,
                                               @RequestParam(required = false) String sortBy,
-                                              @RequestParam(required = false) String sortDir) {
-        return csvResponse("users", adminDataService.exportUsers(keyword, role, sortBy, sortDir));
+                                              @RequestParam(required = false) String sortDir,
+                                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return csvResponse("users", adminDataService.exportUsers(keyword, role, sortBy, sortDir, startTime, endTime));
     }
 
     @GetMapping("/export/products")
@@ -166,29 +196,36 @@ public class AdminController {
                                                  @RequestParam(required = false) Long categoryId,
                                                  @RequestParam(required = false) String status,
                                                  @RequestParam(required = false) String sortBy,
-                                                 @RequestParam(required = false) String sortDir) {
-        return csvResponse("products", adminDataService.exportProducts(keyword, categoryId, status, sortBy, sortDir));
+                                                 @RequestParam(required = false) String sortDir,
+                                                 @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                                 @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return csvResponse("products", adminDataService.exportProducts(keyword, categoryId, status, sortBy, sortDir, startTime, endTime));
     }
 
     @GetMapping("/export/orders")
     public ResponseEntity<byte[]> exportOrders(@RequestParam(required = false) String keyword,
                                                @RequestParam(required = false) String status,
                                                @RequestParam(required = false) String sortBy,
-                                               @RequestParam(required = false) String sortDir) {
-        return csvResponse("orders", adminDataService.exportOrders(keyword, status, sortBy, sortDir));
+                                               @RequestParam(required = false) String sortDir,
+                                               @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                               @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return csvResponse("orders", adminDataService.exportOrders(keyword, status, sortBy, sortDir, startTime, endTime));
     }
 
     @GetMapping("/export/reports")
     public ResponseEntity<byte[]> exportReports(@RequestParam(required = false) String keyword,
                                                 @RequestParam(required = false) String status,
                                                 @RequestParam(required = false) String sortBy,
-                                                @RequestParam(required = false) String sortDir) {
-        return csvResponse("reports", adminDataService.exportReports(keyword, status, sortBy, sortDir));
+                                                @RequestParam(required = false) String sortDir,
+                                                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return csvResponse("reports", adminDataService.exportReports(keyword, status, sortBy, sortDir, startTime, endTime));
     }
 
     @GetMapping("/export/stats")
-    public ResponseEntity<byte[]> exportStats() {
-        return csvResponse("stats", adminDataService.exportStats());
+    public ResponseEntity<byte[]> exportStats(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
+        return csvResponse("stats", adminDataService.exportStats(startTime, endTime));
     }
 
     @PostMapping(value = "/import/categories", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

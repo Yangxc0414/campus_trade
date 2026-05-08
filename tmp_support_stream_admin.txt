@@ -1,0 +1,12 @@
+event:support-connected
+data:{"serverTime":"2026-04-13T18:37:36.933166700","connected":true}
+
+event:support-conversation-updated
+data:{"type":"conversation-updated","conversationId":3,"serverTime":"2026-04-13T18:37:38.9331335"}
+
+event:support-conversation-updated
+data:{"type":"conversation-updated","conversationId":3,"serverTime":"2026-04-13T18:37:44.505994"}
+
+event:support-conversation-updated
+data:{"type":"conversation-updated","conversationId":3,"serverTime":"2026-04-13T18:37:44.505994"}
+

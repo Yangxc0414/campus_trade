@@ -36,6 +36,7 @@ export default function ActionModal({
           <label>
             {noteLabel || '说明'}
             <textarea
+              name="modalNote"
               onChange={(event) => onNoteChange(event.target.value)}
               placeholder={notePlaceholder}
               rows="4"
@@ -54,7 +55,14 @@ export default function ActionModal({
             onClick={onConfirm}
             type="button"
           >
-            {loading ? '处理中...' : confirmLabel}
+            {loading ? (
+              <>
+                <span aria-hidden="true" className="button-spinner" />
+                处理中...
+              </>
+            ) : (
+              confirmLabel
+            )}
           </button>
         </div>
       </div>

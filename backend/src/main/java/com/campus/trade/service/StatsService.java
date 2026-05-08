@@ -37,18 +37,16 @@ public class StatsService {
     }
 
     public List<AdminDtos.RankingItem> hotProducts() {
-        return oracleAnalyticsService.hotProductsFromView();
+        return oracleAnalyticsService.hotProductsFromView()
+            .stream()
+            .filter(item -> item.count() != null && item.count() > 0)
+            .toList();
     }
 
     public List<AdminDtos.RankingItem> userTradeRanking() {
-        return tradeOrderRepository.userTradeRanking()
+        return oracleAnalyticsService.userTradeRankingFromSnapshot()
             .stream()
-            .map(row -> new AdminDtos.RankingItem(
-                ((Number) row[0]).longValue(),
-                (String) row[1],
-                (BigDecimal) row[2],
-                null
-            ))
+            .filter(item -> item.amount() != null && item.amount().signum() > 0)
             .toList();
     }
 

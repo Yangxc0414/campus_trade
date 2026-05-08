@@ -2,6 +2,7 @@ package com.campus.trade.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -19,6 +20,9 @@ public final class OrderDtos {
 
         @Min(value = 1, message = "购买数量至少为1")
         private Integer quantity = 1;
+
+        @Size(max = 200, message = "订单备注长度不能超过200个字符")
+        private String remark;
     }
 
     public record OrderItemView(
@@ -49,11 +53,22 @@ public final class OrderDtos {
         Long orderId,
         String orderStatus,
         LocalDateTime orderTime,
+        LocalDateTime expireTime,
         BigDecimal totalPrice,
+        String remark,
         Long buyerId,
         String buyerName,
         List<OrderItemView> items,
-        List<OrderStatusLogView> logs
+        List<OrderStatusLogView> logs,
+        boolean buyerCanPay,
+        boolean buyerCanCancel,
+        boolean buyerCanRequestCancel,
+        boolean buyerCanComplete,
+        boolean sellerMarkedDelivered,
+        boolean sellerCanMarkDelivered,
+        boolean sellerCanApproveCancel,
+        boolean sellerCanRejectCancel,
+        boolean hasPendingCancelRequest
     ) {
     }
 }

@@ -51,6 +51,12 @@ public class TradeOrder {
     @Column(name = "ORDER_STATUS", nullable = false, length = 20)
     private String orderStatus;
 
+    @Column(name = "ORDER_REMARK", length = 200)
+    private String orderRemark;
+
+    @Column(name = "EXPIRE_TIME")
+    private LocalDateTime expireTime;
+
     @Builder.Default
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<OrderItem> items = new LinkedHashSet<>();

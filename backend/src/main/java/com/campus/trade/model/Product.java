@@ -1,5 +1,6 @@
 package com.campus.trade.model;
 
+import com.campus.trade.common.StatusValues;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -45,6 +46,17 @@ public class Product {
     @Column(name = "PRICE", nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    @Column(name = "TOTAL_QUANTITY", nullable = false)
+    private Integer totalQuantity;
+
+    @Builder.Default
+    @Column(name = "SOLD_QUANTITY", nullable = false)
+    private Integer soldQuantity = 0;
+
+    @Builder.Default
+    @Column(name = "RESERVED_QUANTITY", nullable = false)
+    private Integer reservedQuantity = 0;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "SELLER_ID")
     private UserInfo seller;
@@ -55,6 +67,10 @@ public class Product {
 
     @Column(name = "STATUS", nullable = false, length = 20)
     private String status;
+
+    @Builder.Default
+    @Column(name = "LISTING_TYPE", nullable = false, length = 20)
+    private String listingType = StatusValues.PRODUCT_LISTING_SALE;
 
     @Column(name = "CREATE_TIME")
     private LocalDateTime createTime;
@@ -74,6 +90,18 @@ public class Product {
     void prePersist() {
         if (createTime == null) {
             createTime = LocalDateTime.now();
+        }
+        if (listingType == null || listingType.isBlank()) {
+            listingType = StatusValues.PRODUCT_LISTING_SALE;
+        }
+        if (totalQuantity == null || totalQuantity < 1) {
+            totalQuantity = 1;
+        }
+        if (soldQuantity == null || soldQuantity < 0) {
+            soldQuantity = 0;
+        }
+        if (reservedQuantity == null || reservedQuantity < 0) {
+            reservedQuantity = 0;
         }
     }
 }

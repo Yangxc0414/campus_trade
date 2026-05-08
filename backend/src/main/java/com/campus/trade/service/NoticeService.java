@@ -1,6 +1,7 @@
 package com.campus.trade.service;
 
 import com.campus.trade.common.ApiException;
+import com.campus.trade.common.MeaningfulTextGuard;
 import com.campus.trade.common.StatusValues;
 import com.campus.trade.dto.NoticeDtos;
 import com.campus.trade.model.SystemNotice;
@@ -38,8 +39,8 @@ public class NoticeService {
     @Transactional
     public NoticeDtos.NoticeView create(UserInfo currentUser, NoticeDtos.NoticeForm form) {
         SystemNotice saved = systemNoticeRepository.save(SystemNotice.builder()
-            .title(form.getTitle().trim())
-            .content(form.getContent().trim())
+            .title(normalizeNoticeTitle(form.getTitle()))
+            .content(normalizeNoticeContent(form.getContent()))
             .noticeType(normalizeType(form.getNoticeType()))
             .noticeStatus(Boolean.TRUE.equals(form.getActive()) ? StatusValues.NOTICE_ACTIVE : StatusValues.NOTICE_INACTIVE)
             .pinned(Boolean.TRUE.equals(form.getPinned()) ? 1 : 0)
@@ -51,8 +52,8 @@ public class NoticeService {
     @Transactional
     public NoticeDtos.NoticeView update(Long noticeId, NoticeDtos.NoticeForm form) {
         SystemNotice notice = requireNotice(noticeId);
-        notice.setTitle(form.getTitle().trim());
-        notice.setContent(form.getContent().trim());
+        notice.setTitle(normalizeNoticeTitle(form.getTitle()));
+        notice.setContent(normalizeNoticeContent(form.getContent()));
         notice.setNoticeType(normalizeType(form.getNoticeType()));
         notice.setNoticeStatus(Boolean.TRUE.equals(form.getActive()) ? StatusValues.NOTICE_ACTIVE : StatusValues.NOTICE_INACTIVE);
         notice.setPinned(Boolean.TRUE.equals(form.getPinned()) ? 1 : 0);
@@ -75,6 +76,22 @@ public class NoticeService {
             return normalized;
         }
         throw new ApiException(HttpStatus.BAD_REQUEST, "公告类型只支持 NOTICE 或 MAINTENANCE");
+    }
+
+    private String normalizeNoticeTitle(String title) {
+        return MeaningfulTextGuard.normalizeRequiredText(
+            title,
+            "公告标题不能为空",
+            "公告标题疑似编码异常，请重新输入后再提交"
+        );
+    }
+
+    private String normalizeNoticeContent(String content) {
+        return MeaningfulTextGuard.normalizeRequiredText(
+            content,
+            "公告内容不能为空",
+            "公告内容疑似编码异常，请重新输入后再提交"
+        );
     }
 
     private NoticeDtos.NoticeView toView(SystemNotice notice) {

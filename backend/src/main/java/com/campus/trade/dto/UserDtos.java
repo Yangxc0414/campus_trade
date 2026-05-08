@@ -2,9 +2,11 @@ package com.campus.trade.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import lombok.Data;
 
 public final class UserDtos {
@@ -19,6 +21,7 @@ public final class UserDtos {
 
         @NotBlank(message = "手机号不能为空")
         @Size(max = 20, message = "手机号长度不能超过20")
+        @Pattern(regexp = "^1[3-9]\\d{9}$", message = "手机号格式不正确")
         private String phone;
     }
 
@@ -32,6 +35,43 @@ public final class UserDtos {
         private String newPassword;
     }
 
+    public record ReputationSummary(
+        Double rating,
+        long ratingCount,
+        Double descriptionMatchRating,
+        Double communicationRating,
+        Double punctualityRating,
+        long positiveReviewCount,
+        Double positiveReviewRate,
+        long lowRatingReviewCount,
+        Double lowRatingReviewRate,
+        long sellerOrderCount,
+        long completedTradeCount,
+        long cancelledOrderCount,
+        Double completionRate,
+        Double cancellationRate,
+        long publishedProductCount,
+        long saleListingCount,
+        long wantedListingCount,
+        long onSaleProductCount,
+        long soldOutProductCount,
+        long totalSaleQuantity,
+        long totalSoldQuantity,
+        Double inventorySellThroughRate,
+        long approvedReportedProductCount,
+        Double reportRate,
+        Double disputeFreeRate,
+        int trustScore,
+        String profileLevel,
+        String evidenceLevel,
+        String summaryText,
+        List<String> strengths,
+        List<String> watchouts,
+        boolean aiEnhanced,
+        String aiModel
+    ) {
+    }
+
     public record UserProfile(
         Long userId,
         String username,
@@ -39,7 +79,9 @@ public final class UserDtos {
         String phone,
         String role,
         LocalDateTime registerTime,
-        Double rating
+        Double rating,
+        Long ratingCount,
+        ReputationSummary reputation
     ) {
     }
 

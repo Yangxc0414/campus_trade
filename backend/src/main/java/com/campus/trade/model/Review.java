@@ -44,6 +44,15 @@ public class Review {
     @Column(name = "RATING", nullable = false)
     private Integer rating;
 
+    @Column(name = "DESCRIPTION_MATCH_SCORE")
+    private Integer descriptionMatchScore;
+
+    @Column(name = "COMMUNICATION_SCORE")
+    private Integer communicationScore;
+
+    @Column(name = "PUNCTUALITY_SCORE")
+    private Integer punctualityScore;
+
     @Column(name = "COMMENT_TEXT", length = 500)
     private String comment;
 

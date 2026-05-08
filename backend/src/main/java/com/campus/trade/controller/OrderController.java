@@ -50,6 +50,30 @@ public class OrderController {
         return orderService.cancelOrder(orderId, currentUser);
     }
 
+    @PutMapping("/{orderId}/request-cancel")
+    public OrderDtos.OrderView requestCancel(@PathVariable Long orderId,
+                                             @AuthenticationPrincipal UserInfo currentUser) {
+        return orderService.requestCancel(orderId, currentUser);
+    }
+
+    @PutMapping("/{orderId}/approve-cancel")
+    public OrderDtos.OrderView approveCancel(@PathVariable Long orderId,
+                                             @AuthenticationPrincipal UserInfo currentUser) {
+        return orderService.approveCancelRequest(orderId, currentUser);
+    }
+
+    @PutMapping("/{orderId}/reject-cancel")
+    public OrderDtos.OrderView rejectCancel(@PathVariable Long orderId,
+                                            @AuthenticationPrincipal UserInfo currentUser) {
+        return orderService.rejectCancelRequest(orderId, currentUser);
+    }
+
+    @PutMapping("/{orderId}/seller-delivered")
+    public OrderDtos.OrderView sellerDelivered(@PathVariable Long orderId,
+                                               @AuthenticationPrincipal UserInfo currentUser) {
+        return orderService.markDelivered(orderId, currentUser);
+    }
+
     @PutMapping("/{orderId}/complete")
     public OrderDtos.OrderView complete(@PathVariable Long orderId,
                                         @AuthenticationPrincipal UserInfo currentUser) {

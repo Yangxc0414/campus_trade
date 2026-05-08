@@ -1,11 +1,11 @@
 server:
-  port: 8080
+  port: 18081
 
 spring:
   datasource:
-    url: jdbc:oracle:thin:@localhost:1521:ORCL
-    username: system
-    password: 123456
+    url: ${DB_URL:jdbc:oracle:thin:@localhost:1521:ORCL}
+    username: ${DB_USERNAME:campus_trade_app}
+    password: ${DB_PASSWORD:campus_trade_app_2026}
     driver-class-name: oracle.jdbc.OracleDriver
   servlet:
     multipart:
@@ -32,7 +32,29 @@ app:
   jwt:
     secret: c3VwZXItc2VjdXJlLWNhbXB1cy10cmFkZS1qd3Qta2V5LTIwMjYtc3ByaW5nLWJvb3Q=
     expiration-hours: 24
+    support-stream-expiration-minutes: 5
   cors:
-    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:4173,http://127.0.0.1:4173,campus-trade://app,null,https://72487811.r19.cpolar.top,https://*.cpolar.top,https://*.cpolar.cn,https://*.cpolar.com,http://*.cpolar.top,http://*.cpolar.cn,http://*.cpolar.com
+  orders:
+    pending-timeout-minutes: 30
+    expiration-check-fixed-delay-ms: 60000
   database:
-    validation-enabled: true
+    validation-enabled: false
+    seed-enabled: false
+    expected-schema-user: CAMPUS_TRADE_APP
+    expected-default-tablespace: CAMPUS_TRADE_DATA
+    expected-index-tablespace: CAMPUS_TRADE_IDX
+    expected-lob-tablespace: CAMPUS_TRADE_LOB
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      model: ${DEEPSEEK_MODEL:deepseek-chat}
+      temperature: ${DEEPSEEK_TEMPERATURE:0.3}
+      max-tokens: ${DEEPSEEK_MAX_TOKENS:900}
+      connect-timeout-ms: ${DEEPSEEK_CONNECT_TIMEOUT_MS:8000}
+      read-timeout-ms: ${DEEPSEEK_READ_TIMEOUT_MS:20000}
+    support:
+      auto-reply-enabled: ${AI_SUPPORT_AUTO_REPLY_ENABLED:true}
+      agent-username: ${AI_SUPPORT_AGENT_USERNAME:ai_support_bot}
+      agent-email: ${AI_SUPPORT_AGENT_EMAIL:ai-support@campus.local}

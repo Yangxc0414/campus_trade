@@ -1,0 +1,104 @@
+[2m21:06:50[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to load url /src/pages/HomePage.jsx (resolved id: D:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/HomePage.jsx) in D:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/App.jsx. Does the file exist?
+[2m21:13:32[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/AdminPage.jsx:765:1 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m765 │[0m [38;5;249m}[0m
+ [38;5;240m    │[0m │ 
+ [38;5;240m    │[0m ╰─ 
+[38;5;246m─────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36mD:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/AdminPage.jsx[39m
+      at transformWithOxc (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3719:19)
+      at TransformPluginContext.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3795:26)
+      at EnvironmentPluginContainer.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:29998:51)
+      at async loadAndTransform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24133:26)
+      at async viteTransformMiddleware (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24941:20)
+[2m21:13:42[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/AdminPage.jsx:777:1 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m777 │[0m [38;5;249m}[0m
+ [38;5;240m    │[0m │ 
+ [38;5;240m    │[0m ╰─ 
+[38;5;246m─────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36mD:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/AdminPage.jsx[39m
+      at transformWithOxc (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3719:19)
+      at TransformPluginContext.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3795:26)
+      at EnvironmentPluginContainer.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:29998:51)
+      at async loadAndTransform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24133:26)
+      at async viteTransformMiddleware (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24941:20)
+[2m21:13:52[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/AdminPage.jsx:786:1 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m786 │[0m [38;5;249m}[0m
+ [38;5;240m    │[0m │ 
+ [38;5;240m    │[0m ╰─ 
+[38;5;246m─────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36mD:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/AdminPage.jsx[39m
+      at transformWithOxc (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3719:19)
+      at TransformPluginContext.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3795:26)
+      at EnvironmentPluginContainer.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:29998:51)
+      at async loadAndTransform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24133:26)
+      at async viteTransformMiddleware (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24941:20)
+[2m21:14:02[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/AdminPage.jsx:795:1 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m795 │[0m [38;5;249m}[0m
+ [38;5;240m    │[0m │ 
+ [38;5;240m    │[0m ╰─ 
+[38;5;246m─────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36mD:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/AdminPage.jsx[39m
+      at transformWithOxc (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3719:19)
+      at TransformPluginContext.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3795:26)
+      at EnvironmentPluginContainer.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:29998:51)
+      at async loadAndTransform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24133:26)
+      at async viteTransformMiddleware (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24941:20)
+[2m21:14:12[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/AdminPage.jsx:804:1 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m804 │[0m [38;5;249m}[0m
+ [38;5;240m    │[0m │ 
+ [38;5;240m    │[0m ╰─ 
+[38;5;246m─────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36mD:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/AdminPage.jsx[39m
+      at transformWithOxc (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3719:19)
+      at TransformPluginContext.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3795:26)
+      at EnvironmentPluginContainer.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:29998:51)
+      at async loadAndTransform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24133:26)
+      at async viteTransformMiddleware (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24941:20)
+[2m21:14:22[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/AdminPage.jsx:813:1 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m813 │[0m [38;5;249m}[0m
+ [38;5;240m    │[0m │ 
+ [38;5;240m    │[0m ╰─ 
+[38;5;246m─────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36mD:/Users/20691/Desktop/新建文件夹 (4)/frontend/src/pages/AdminPage.jsx[39m
+      at transformWithOxc (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3719:19)
+      at TransformPluginContext.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:3795:26)
+      at EnvironmentPluginContainer.transform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:29998:51)
+      at async loadAndTransform (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24133:26)
+      at async viteTransformMiddleware (file:///D:/Users/20691/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(4)/frontend/node_modules/vite/dist/node/chunks/node.js:24941:20)
+^C

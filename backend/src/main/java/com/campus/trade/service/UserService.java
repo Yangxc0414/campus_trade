@@ -6,13 +6,12 @@ import com.campus.trade.dto.AdminDtos;
 import com.campus.trade.dto.UserDtos;
 import com.campus.trade.model.UserInfo;
 import com.campus.trade.repository.ProductRepository;
-import com.campus.trade.repository.ReviewRepository;
 import com.campus.trade.repository.TradeOrderRepository;
 import com.campus.trade.repository.UserRepository;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,17 +24,18 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
 
     private final UserRepository userRepository;
-    private final ReviewRepository reviewRepository;
     private final TradeOrderRepository tradeOrderRepository;
     private final ProductRepository productRepository;
     private final OracleAnalyticsService oracleAnalyticsService;
+    private final SellerRatingService sellerRatingService;
+    private final SellerReputationInsightService sellerReputationInsightService;
     private final PasswordEncoder passwordEncoder;
     private final SessionService sessionService;
 
     public UserDtos.UserProfile currentProfile(UserInfo currentUser) {
         UserInfo user = userRepository.findById(currentUser.getUserId())
             .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "用户不存在"));
-        return toProfile(user);
+        return toProfileWithAiInsight(user);
     }
 
     @Transactional
@@ -44,7 +44,7 @@ public class UserService {
             .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "用户不存在"));
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone().trim());
-        return toProfile(userRepository.save(user));
+        return toProfileWithAiInsight(userRepository.save(user));
     }
 
     public List<UserDtos.UserProfile> listUsers() {
@@ -52,15 +52,31 @@ public class UserService {
     }
 
     public List<UserDtos.UserProfile> listUsers(String keyword, String role, String sortBy, String sortDir) {
+        return listUsers(keyword, role, sortBy, sortDir, null, null);
+    }
+
+    public List<UserDtos.UserProfile> listUsers(String keyword,
+                                                String role,
+                                                String sortBy,
+                                                String sortDir,
+                                                LocalDateTime startTime,
+                                                LocalDateTime endTime) {
+        TimeRangeFilterSupport.validate(startTime, endTime);
         String normalizedKeyword = keyword == null ? null : keyword.trim().toLowerCase();
         String normalizedRole = role == null ? null : role.trim().toUpperCase();
+        List<UserInfo> users = userRepository.findAllByOrderByRegisterTimeDesc();
+        Map<Long, SellerRatingService.SellerRatingSummary> ratingSummaries = sellerRatingService.summariesForSellers(
+            users.stream().map(UserInfo::getUserId).toList()
+        );
+        boolean ascending = "asc".equalsIgnoreCase(sortDir);
 
-        return userRepository.findAllByOrderByRegisterTimeDesc()
+        return users
             .stream()
-            .map(this::toProfile)
+            .map(user -> toProfile(user, ratingSummaries.get(user.getUserId())))
             .filter(profile -> normalizedRole == null || normalizedRole.isBlank() || normalizedRole.equals(profile.role()))
             .filter(profile -> matchesUserKeyword(profile, normalizedKeyword))
-            .sorted(userComparator(sortBy, sortDir))
+            .filter(profile -> matchesRegisterTime(profile, startTime, endTime))
+            .sorted(userComparator(sortBy, ascending))
             .toList();
     }
 
@@ -114,7 +130,61 @@ public class UserService {
     }
 
     public UserDtos.UserProfile toProfile(UserInfo user) {
-        Double rating = reviewRepository.averageSellerRating(user.getUserId());
+        return toProfile(user, sellerRatingService.summaryForSeller(user.getUserId()), false);
+    }
+
+    public UserDtos.UserProfile toProfileWithAiInsight(UserInfo user) {
+        return toProfile(user, sellerRatingService.summaryForSeller(user.getUserId()), true);
+    }
+
+    private UserDtos.UserProfile toProfile(UserInfo user, SellerRatingService.SellerRatingSummary ratingSummary) {
+        return toProfile(user, ratingSummary, false);
+    }
+
+    private UserDtos.UserProfile toProfile(UserInfo user,
+                                           SellerRatingService.SellerRatingSummary ratingSummary,
+                                           boolean includeAiInsight) {
+        SellerRatingService.SellerRatingSummary effectiveSummary = ratingSummary == null
+            ? SellerRatingService.SellerRatingSummary.empty()
+            : ratingSummary;
+        SellerReputationInsightService.SellerReputationInsight insight = includeAiInsight
+            ? sellerReputationInsightService.enrich(user, effectiveSummary)
+            : SellerReputationInsightService.SellerReputationInsight.fromSummary(effectiveSummary);
+        UserDtos.ReputationSummary reputation = new UserDtos.ReputationSummary(
+            effectiveSummary.rating(),
+            effectiveSummary.ratingCount(),
+            effectiveSummary.descriptionMatchRating(),
+            effectiveSummary.communicationRating(),
+            effectiveSummary.punctualityRating(),
+            effectiveSummary.positiveReviewCount(),
+            effectiveSummary.positiveReviewRate(),
+            effectiveSummary.lowRatingReviewCount(),
+            effectiveSummary.lowRatingReviewRate(),
+            effectiveSummary.sellerOrderCount(),
+            effectiveSummary.completedTradeCount(),
+            effectiveSummary.cancelledOrderCount(),
+            effectiveSummary.completionRate(),
+            effectiveSummary.cancellationRate(),
+            effectiveSummary.publishedProductCount(),
+            effectiveSummary.saleListingCount(),
+            effectiveSummary.wantedListingCount(),
+            effectiveSummary.onSaleProductCount(),
+            effectiveSummary.soldOutProductCount(),
+            effectiveSummary.totalSaleQuantity(),
+            effectiveSummary.totalSoldQuantity(),
+            effectiveSummary.inventorySellThroughRate(),
+            effectiveSummary.approvedReportedProductCount(),
+            effectiveSummary.reportRate(),
+            effectiveSummary.disputeFreeRate(),
+            effectiveSummary.trustScore(),
+            effectiveSummary.profileLevel(),
+            effectiveSummary.evidenceLevel(),
+            insight.summaryText(),
+            insight.strengths(),
+            insight.watchouts(),
+            insight.aiEnhanced(),
+            insight.aiModel()
+        );
         return new UserDtos.UserProfile(
             user.getUserId(),
             user.getUsername(),
@@ -122,15 +192,10 @@ public class UserService {
             user.getPhone(),
             user.getRole(),
             user.getRegisterTime(),
-            roundScore(rating)
+            effectiveSummary.rating(),
+            effectiveSummary.ratingCount(),
+            reputation
         );
-    }
-
-    private Double roundScore(Double rating) {
-        if (rating == null) {
-            return 0D;
-        }
-        return BigDecimal.valueOf(rating).setScale(1, RoundingMode.HALF_UP).doubleValue();
     }
 
     private UserInfo requireUser(Long userId) {
@@ -147,14 +212,36 @@ public class UserService {
             || contains(profile.phone(), keyword);
     }
 
-    private Comparator<UserDtos.UserProfile> userComparator(String sortBy, String sortDir) {
+    private boolean matchesRegisterTime(UserDtos.UserProfile profile, LocalDateTime startTime, LocalDateTime endTime) {
+        if (startTime == null && endTime == null) {
+            return true;
+        }
+        return TimeRangeFilterSupport.contains(profile.registerTime(), startTime, endTime);
+    }
+
+    private Comparator<UserDtos.UserProfile> userComparator(String sortBy, boolean ascending) {
+        String normalizedSortKey = sortBy == null ? "" : sortBy.trim();
         Comparator<UserDtos.UserProfile> comparator = switch (sortBy == null ? "" : sortBy.trim()) {
             case "username" -> Comparator.comparing(UserDtos.UserProfile::username, String.CASE_INSENSITIVE_ORDER);
             case "role" -> Comparator.comparing(UserDtos.UserProfile::role, String.CASE_INSENSITIVE_ORDER);
-            case "rating" -> Comparator.comparing(UserDtos.UserProfile::rating);
+            case "rating" -> ratingComparator(ascending);
             default -> Comparator.comparing(UserDtos.UserProfile::registerTime);
         };
-        return "asc".equalsIgnoreCase(sortDir) ? comparator : comparator.reversed();
+        if ("rating".equalsIgnoreCase(normalizedSortKey)) {
+            return comparator;
+        }
+        return ascending ? comparator : comparator.reversed();
+    }
+
+    private Comparator<UserDtos.UserProfile> ratingComparator(boolean ascending) {
+        Comparator<Double> ratingValueComparator = ascending
+            ? Comparator.nullsLast(Comparator.naturalOrder())
+            : Comparator.nullsLast(Comparator.reverseOrder());
+        return Comparator
+            .comparing((UserDtos.UserProfile profile) -> profile.rating() == null)
+            .thenComparing(UserDtos.UserProfile::rating, ratingValueComparator)
+            .thenComparing(UserDtos.UserProfile::ratingCount, Comparator.reverseOrder())
+            .thenComparing(UserDtos.UserProfile::registerTime, Comparator.reverseOrder());
     }
 
     private boolean contains(String value, String keyword) {

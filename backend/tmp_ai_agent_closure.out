@@ -1,0 +1,2073 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-04-21T17:44:44.108+08:00  INFO 16264 --- [           main] c.campus.trade.CampusTradeApplication    : Starting CampusTradeApplication v1.0.0 using Java 17.0.12 with PID 16264 (D:\Users\20691\Desktop\新建文件夹 (4)\backend\target\campus-trade-backend-1.0.0.jar started by 20691 in D:\Users\20691\Desktop\新建文件夹 (4)\backend)
+2026-04-21T17:44:44.112+08:00  INFO 16264 --- [           main] c.campus.trade.CampusTradeApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-04-21T17:44:44.114+08:00 DEBUG 16264 --- [           main] o.s.boot.SpringApplication               : Loading source class com.campus.trade.CampusTradeApplication
+2026-04-21T17:44:44.181+08:00 DEBUG 16264 --- [           main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@55493582
+2026-04-21T17:44:45.503+08:00  INFO 16264 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-21T17:44:45.524+08:00 DEBUG 16264 --- [           main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.campus.trade'. Automatic @Repository and @Entity scanning is enabled.
+2026-04-21T17:44:45.650+08:00  INFO 16264 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 136 ms. Found 16 JPA repository interfaces.
+2026-04-21T17:44:47.293+08:00 DEBUG 16264 --- [           main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: D:\Users\20691\Desktop\新建文件夹 (4)\backend\target\campus-trade-backend-1.0.0.jar
+2026-04-21T17:44:47.321+08:00 DEBUG 16264 --- [           main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: D:\Users\20691\Desktop\新建文件夹 (4)\backend\target\campus-trade-backend-1.0.0.jar
+2026-04-21T17:44:47.323+08:00 DEBUG 16264 --- [           main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
+2026-04-21T17:44:47.481+08:00  INFO 16264 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18081 (http)
+2026-04-21T17:44:47.560+08:00  INFO 16264 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-21T17:44:47.561+08:00  INFO 16264 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-04-21T17:44:47.679+08:00  INFO 16264 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-21T17:44:47.680+08:00 DEBUG 16264 --- [           main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
+2026-04-21T17:44:47.682+08:00  INFO 16264 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3499 ms
+2026-04-21T17:44:48.637+08:00  INFO 16264 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-21T17:44:48.862+08:00  INFO 16264 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-04-21T17:44:48.943+08:00  INFO 16264 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-21T17:44:49.321+08:00  INFO 16264 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-21T17:44:49.384+08:00  INFO 16264 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-21T17:44:49.708+08:00  INFO 16264 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@19f497aa
+2026-04-21T17:44:49.710+08:00  INFO 16264 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-21T17:44:49.794+08:00  WARN 16264 --- [           main] org.hibernate.dialect.Dialect            : HHH000511: The 11.2.0 version for [org.hibernate.dialect.OracleDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 19.0.0. Check the community dialects project for available legacy versions.
+2026-04-21T17:44:49.798+08:00  WARN 16264 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-21T17:44:51.585+08:00  INFO 16264 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-21T17:44:51.589+08:00  INFO 16264 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-21T17:44:52.060+08:00 DEBUG 16264 --- [           main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
+2026-04-21T17:44:52.061+08:00 DEBUG 16264 --- [           main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
+2026-04-21T17:44:52.100+08:00 DEBUG 16264 --- [           main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
+2026-04-21T17:44:52.103+08:00 DEBUG 16264 --- [           main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
+2026-04-21T17:44:52.104+08:00 DEBUG 16264 --- [           main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
+2026-04-21T17:44:52.104+08:00 DEBUG 16264 --- [           main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
+2026-04-21T17:44:52.325+08:00  INFO 16264 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-21T17:44:53.843+08:00 DEBUG 16264 --- [           main] ySourcesPropertyResolver$DefaultResolver : Found key 'DEEPSEEK_API_KEY' in PropertySource 'systemEnvironment' with value of type String
+2026-04-21T17:44:54.715+08:00  INFO 16264 --- [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-04-21T17:44:54.743+08:00  WARN 16264 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-04-21T17:44:55.142+08:00 DEBUG 16264 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 89 mappings in 'requestMappingHandlerMapping'
+2026-04-21T17:44:55.333+08:00 DEBUG 16264 --- [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-04-21T17:44:55.542+08:00 DEBUG 16264 --- [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-04-21T17:44:55.612+08:00 DEBUG 16264 --- [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-04-21T17:44:55.792+08:00  INFO 16264 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18081 (http) with context path '/'
+2026-04-21T17:44:55.840+08:00 DEBUG 16264 --- [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+
+============================
+CONDITIONS EVALUATION REPORT
+============================
+
+
+Positive matches:
+-----------------
+
+   AopAutoConfiguration matched:
+      - @ConditionalOnProperty (spring.aop.auto=true) matched (OnPropertyCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration matched:
+      - @ConditionalOnClass found required class 'org.aspectj.weaver.Advice' (OnClassCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration.CglibAutoProxyConfiguration matched:
+      - @ConditionalOnProperty (spring.aop.proxy-target-class=true) matched (OnPropertyCondition)
+
+   ApplicationAvailabilityAutoConfiguration#applicationAvailability matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.availability.ApplicationAvailability; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+      - @ConditionalOnMissingBean (types: io.r2dbc.spi.ConnectionFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration.PooledDataSourceConfiguration matched:
+      - AnyNestedCondition 1 matched 1 did not; NestedCondition on DataSourceAutoConfiguration.PooledDataSourceCondition.PooledDataSourceAvailable PooledDataSource found supported DataSource; NestedCondition on DataSourceAutoConfiguration.PooledDataSourceCondition.ExplicitType @ConditionalOnProperty (spring.datasource.type) did not find property 'type' (DataSourceAutoConfiguration.PooledDataSourceCondition)
+      - @ConditionalOnMissingBean (types: javax.sql.DataSource,javax.sql.XADataSource; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration.PooledDataSourceConfiguration#jdbcConnectionDetails matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.jdbc.JdbcConnectionDetails; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceConfiguration.Hikari matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+      - @ConditionalOnProperty (spring.datasource.type=com.zaxxer.hikari.HikariDataSource) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: javax.sql.DataSource; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceInitializationConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.jdbc.datasource.init.DatabasePopulator' (OnClassCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource'; @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.sql.init.SqlDataSourceScriptDatabaseInitializer,org.springframework.boot.autoconfigure.sql.init.SqlR2dbcScriptDatabaseInitializer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceJmxConfiguration matched:
+      - @ConditionalOnProperty (spring.jmx.enabled=true) matched (OnPropertyCondition)
+
+   DataSourceJmxConfiguration.Hikari matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.HikariPoolDataSourceMetadataProviderConfiguration matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.core.JdbcTemplate', 'org.springframework.transaction.TransactionManager' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration.JdbcTransactionManagerConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   DispatcherServletAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.servlet.DispatcherServlet' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+      - Default DispatcherServlet did not find dispatcher servlet beans (DispatcherServletAutoConfiguration.DefaultDispatcherServletCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+      - DispatcherServlet Registration did not find servlet registration bean (DispatcherServletAutoConfiguration.DispatcherServletRegistrationCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration#dispatcherServletRegistration matched:
+      - @ConditionalOnBean (names: dispatcherServlet types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found bean 'dispatcherServlet' (OnBeanCondition)
+
+   EmbeddedWebServerFactoryCustomizerAutoConfiguration matched:
+      - @ConditionalOnWebApplication (required) found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnWarDeployment the application is not deployed as a WAR file. (OnWarDeploymentCondition)
+
+   EmbeddedWebServerFactoryCustomizerAutoConfiguration.TomcatWebServerFactoryCustomizerConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.apache.catalina.startup.Tomcat', 'org.apache.coyote.UpgradeProtocol' (OnClassCondition)
+
+   ErrorMvcAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.servlet.DispatcherServlet' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   ErrorMvcAutoConfiguration#basicErrorController matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.web.servlet.error.ErrorController; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration#errorAttributes matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.web.servlet.error.ErrorAttributes; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.DefaultErrorViewResolverConfiguration#conventionErrorViewResolver matched:
+      - @ConditionalOnBean (types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found bean 'dispatcherServlet'; @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.web.servlet.error.ErrorViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration matched:
+      - @ConditionalOnProperty (server.error.whitelabel.enabled) matched (OnPropertyCondition)
+      - ErrorTemplate Missing did not find error template view (ErrorMvcAutoConfiguration.ErrorTemplateMissingCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration#beanNameViewResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.BeanNameViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration#defaultErrorView matched:
+      - @ConditionalOnMissingBean (names: error; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   GenericCacheConfiguration matched:
+      - Cache org.springframework.boot.autoconfigure.cache.GenericCacheConfiguration automatic cache type (CacheCondition)
+
+   HibernateJpaAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean', 'jakarta.persistence.EntityManager', 'org.hibernate.engine.spi.SessionImplementor' (OnClassCondition)
+
+   HibernateJpaConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   HttpEncodingAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.filter.CharacterEncodingFilter' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnProperty (server.servlet.encoding.enabled) matched (OnPropertyCondition)
+
+   HttpEncodingAutoConfiguration#characterEncodingFilter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.filter.CharacterEncodingFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   HttpMessageConvertersAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.HttpMessageConverter' (OnClassCondition)
+      - NoneNestedConditions 0 matched 1 did not; NestedCondition on HttpMessageConvertersAutoConfiguration.NotReactiveWebApplicationCondition.ReactiveWebApplication did not find reactive web application classes (HttpMessageConvertersAutoConfiguration.NotReactiveWebApplicationCondition)
+
+   HttpMessageConvertersAutoConfiguration#messageConverters matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.http.HttpMessageConverters; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   HttpMessageConvertersAutoConfiguration.StringHttpMessageConverterConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.StringHttpMessageConverter' (OnClassCondition)
+
+   HttpMessageConvertersAutoConfiguration.StringHttpMessageConverterConfiguration#stringHttpMessageConverter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.StringHttpMessageConverter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'com.fasterxml.jackson.databind.ObjectMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration.Jackson2ObjectMapperBuilderCustomizerConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.json.Jackson2ObjectMapperBuilder' (OnClassCondition)
+
+   JacksonAutoConfiguration.JacksonObjectMapperBuilderConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.json.Jackson2ObjectMapperBuilder' (OnClassCondition)
+
+   JacksonAutoConfiguration.JacksonObjectMapperBuilderConfiguration#jacksonObjectMapperBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.json.Jackson2ObjectMapperBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration.JacksonObjectMapperConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.json.Jackson2ObjectMapperBuilder' (OnClassCondition)
+
+   JacksonAutoConfiguration.JacksonObjectMapperConfiguration#jacksonObjectMapper matched:
+      - @ConditionalOnMissingBean (types: com.fasterxml.jackson.databind.ObjectMapper; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration.ParameterNamesModuleConfiguration matched:
+      - @ConditionalOnClass found required class 'com.fasterxml.jackson.module.paramnames.ParameterNamesModule' (OnClassCondition)
+
+   JacksonAutoConfiguration.ParameterNamesModuleConfiguration#parameterNamesModule matched:
+      - @ConditionalOnMissingBean (types: com.fasterxml.jackson.module.paramnames.ParameterNamesModule; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonHttpMessageConvertersConfiguration.MappingJackson2HttpMessageConverterConfiguration matched:
+      - @ConditionalOnClass found required class 'com.fasterxml.jackson.databind.ObjectMapper' (OnClassCondition)
+      - @ConditionalOnProperty (spring.mvc.converters.preferred-json-mapper=jackson) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: com.fasterxml.jackson.databind.ObjectMapper; SearchStrategy: all) found bean 'jacksonObjectMapper' (OnBeanCondition)
+
+   JacksonHttpMessageConvertersConfiguration.MappingJackson2HttpMessageConverterConfiguration#mappingJackson2HttpMessageConverter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.json.MappingJackson2HttpMessageConverter ignored: org.springframework.hateoas.server.mvc.TypeConstrainedMappingJackson2HttpMessageConverter,org.springframework.data.rest.webmvc.alps.AlpsJsonHttpMessageConverter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JdbcClientAutoConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate; SearchStrategy: all) found a single bean 'namedParameterJdbcTemplate'; @ConditionalOnMissingBean (types: org.springframework.jdbc.core.simple.JdbcClient; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JdbcTemplateAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.core.JdbcTemplate' (OnClassCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   JdbcTemplateConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jdbc.core.JdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#entityManagerFactory matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#entityManagerFactoryBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#jpaVendorAdapter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.JpaVendorAdapter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#transactionManager matched:
+      - @ConditionalOnMissingBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration.PersistenceManagedTypesConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration.PersistenceManagedTypesConfiguration#persistenceManagedTypes matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.persistenceunit.PersistenceManagedTypes; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaRepositoriesAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.data.jpa.repository.JpaRepository' (OnClassCondition)
+      - @ConditionalOnProperty (spring.data.jpa.repositories.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: javax.sql.DataSource; SearchStrategy: all) found bean 'dataSource'; @ConditionalOnMissingBean (types: org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean,org.springframework.data.jpa.repository.config.JpaRepositoryConfigExtension; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JtaAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.transaction.Transaction' (OnClassCondition)
+      - @ConditionalOnProperty (spring.jta.enabled) matched (OnPropertyCondition)
+
+   LifecycleAutoConfiguration#defaultLifecycleProcessor matched:
+      - @ConditionalOnMissingBean (names: lifecycleProcessor; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   MultipartAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.multipart.support.StandardServletMultipartResolver', 'jakarta.servlet.MultipartConfigElement' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnProperty (spring.servlet.multipart.enabled) matched (OnPropertyCondition)
+
+   MultipartAutoConfiguration#multipartConfigElement matched:
+      - @ConditionalOnMissingBean (types: jakarta.servlet.MultipartConfigElement; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   MultipartAutoConfiguration#multipartResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   NamedParameterJdbcTemplateConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.jdbc.core.JdbcTemplate; SearchStrategy: all) found a single bean 'jdbcTemplate'; @ConditionalOnMissingBean (types: org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   NoOpCacheConfiguration matched:
+      - Cache org.springframework.boot.autoconfigure.cache.NoOpCacheConfiguration automatic cache type (CacheCondition)
+
+   PersistenceExceptionTranslationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor' (OnClassCondition)
+
+   PersistenceExceptionTranslationAutoConfiguration#persistenceExceptionTranslationPostProcessor matched:
+      - @ConditionalOnProperty (spring.dao.exceptiontranslation.enabled) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   PropertyPlaceholderAutoConfiguration#propertySourcesPlaceholderConfigurer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.context.support.PropertySourcesPlaceholderConfigurer; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   RestClientAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.client.RestClient' (OnClassCondition)
+      - NoneNestedConditions 0 matched 1 did not; NestedCondition on NotReactiveWebApplicationCondition.ReactiveWebApplication did not find reactive web application classes (NotReactiveWebApplicationCondition)
+
+   RestClientAutoConfiguration#httpMessageConvertersRestClientCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.web.client.HttpMessageConvertersRestClientCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   RestClientAutoConfiguration#restClientBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.client.RestClient$Builder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   RestClientAutoConfiguration#restClientBuilderConfigurer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.web.client.RestClientBuilderConfigurer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   RestClientAutoConfiguration#restClientSsl matched:
+      - @ConditionalOnBean (types: org.springframework.boot.ssl.SslBundles; SearchStrategy: all) found bean 'sslBundleRegistry'; @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.web.client.RestClientSsl; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   RestTemplateAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.client.RestTemplate' (OnClassCondition)
+      - NoneNestedConditions 0 matched 1 did not; NestedCondition on NotReactiveWebApplicationCondition.ReactiveWebApplication did not find reactive web application classes (NotReactiveWebApplicationCondition)
+
+   RestTemplateAutoConfiguration#restTemplateBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.web.client.RestTemplateBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   SecurityAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.authentication.DefaultAuthenticationEventPublisher' (OnClassCondition)
+
+   SecurityAutoConfiguration#authenticationEventPublisher matched:
+      - @ConditionalOnMissingBean (types: org.springframework.security.authentication.AuthenticationEventPublisher; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   SecurityFilterAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.security.web.context.AbstractSecurityWebApplicationInitializer', 'org.springframework.security.config.http.SessionCreationPolicy' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration matched:
+      - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) found bean 'springSecurityFilterChain' (OnBeanCondition)
+
+   ServletWebServerFactoryAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRequest' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   ServletWebServerFactoryAutoConfiguration#tomcatServletWebServerFactoryCustomizer matched:
+      - @ConditionalOnClass found required class 'org.apache.catalina.startup.Tomcat' (OnClassCondition)
+
+   ServletWebServerFactoryConfiguration.EmbeddedTomcat matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.apache.catalina.startup.Tomcat', 'org.apache.coyote.UpgradeProtocol' (OnClassCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.boot.web.servlet.server.ServletWebServerFactory; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   SimpleCacheConfiguration matched:
+      - Cache org.springframework.boot.autoconfigure.cache.SimpleCacheConfiguration automatic cache type (CacheCondition)
+
+   SpringBootWebSecurityConfiguration matched:
+      - found 'session' scope (OnWebApplicationCondition)
+
+   SpringBootWebSecurityConfiguration.WebSecurityEnablerConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   SpringDataWebAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.data.web.PageableHandlerMethodArgumentResolver', 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.PageableHandlerMethodArgumentResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   SpringDataWebAutoConfiguration#pageableCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.PageableHandlerMethodArgumentResolverCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   SpringDataWebAutoConfiguration#sortCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.SortHandlerMethodArgumentResolverCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   SqlInitializationAutoConfiguration matched:
+      - @ConditionalOnProperty (spring.sql.init.enabled) matched (OnPropertyCondition)
+      - NoneNestedConditions 0 matched 1 did not; NestedCondition on SqlInitializationAutoConfiguration.SqlInitializationModeCondition.ModeIsNever @ConditionalOnProperty (spring.sql.init.mode=never) did not find property 'mode' (SqlInitializationAutoConfiguration.SqlInitializationModeCondition)
+
+   SslAutoConfiguration#sslBundleRegistry matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.ssl.SslBundleRegistry,org.springframework.boot.ssl.SslBundles; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutionAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor' (OnClassCondition)
+
+   TaskExecutorConfigurations.SimpleAsyncTaskExecutorBuilderConfiguration#simpleAsyncTaskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskExecutorConfigurations.TaskExecutorBuilderConfiguration#taskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.TaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration matched:
+      - @ConditionalOnMissingBean (types: java.util.concurrent.Executor; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration#applicationTaskExecutor matched:
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskExecutorConfigurations.ThreadPoolTaskExecutorBuilderConfiguration#threadPoolTaskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.TaskExecutorBuilder,org.springframework.boot.task.ThreadPoolTaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskSchedulingAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler' (OnClassCondition)
+
+   TaskSchedulingAutoConfiguration#scheduledBeanLazyInitializationExcludeFilter matched:
+      - @ConditionalOnBean (names: org.springframework.context.annotation.internalScheduledAnnotationProcessor; SearchStrategy: all) found bean 'org.springframework.context.annotation.internalScheduledAnnotationProcessor' (OnBeanCondition)
+
+   TaskSchedulingConfigurations.SimpleAsyncTaskSchedulerBuilderConfiguration#simpleAsyncTaskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskSchedulingConfigurations.TaskSchedulerBuilderConfiguration#taskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.TaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskSchedulingConfigurations.TaskSchedulerConfiguration matched:
+      - @ConditionalOnBean (names: org.springframework.context.annotation.internalScheduledAnnotationProcessor; SearchStrategy: all) found bean 'org.springframework.context.annotation.internalScheduledAnnotationProcessor'; @ConditionalOnMissingBean (types: org.springframework.scheduling.TaskScheduler,java.util.concurrent.ScheduledExecutorService; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskSchedulingConfigurations.TaskSchedulerConfiguration#taskScheduler matched:
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskSchedulingConfigurations.ThreadPoolTaskSchedulerBuilderConfiguration#threadPoolTaskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.TaskSchedulerBuilder,org.springframework.boot.task.ThreadPoolTaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.transaction.PlatformTransactionManager' (OnClassCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration matched:
+      - @ConditionalOnBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) found bean 'transactionManager'; @ConditionalOnMissingBean (types: org.springframework.transaction.annotation.AbstractTransactionManagementConfiguration; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration.CglibAutoProxyConfiguration matched:
+      - @ConditionalOnProperty (spring.aop.proxy-target-class=true) matched (OnPropertyCondition)
+
+   TransactionAutoConfiguration.TransactionTemplateConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.transaction.PlatformTransactionManager; SearchStrategy: all) found a single bean 'transactionManager' (OnBeanCondition)
+
+   TransactionAutoConfiguration.TransactionTemplateConfiguration#transactionTemplate matched:
+      - @ConditionalOnMissingBean (types: org.springframework.transaction.support.TransactionOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionManagerCustomizationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.transaction.PlatformTransactionManager' (OnClassCondition)
+
+   TransactionManagerCustomizationAutoConfiguration#platformTransactionManagerCustomizers matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.autoconfigure.transaction.TransactionManagerCustomizers; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ValidationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.validation.executable.ExecutableValidator' (OnClassCondition)
+      - @ConditionalOnResource found location classpath:META-INF/services/jakarta.validation.spi.ValidationProvider (OnResourceCondition)
+
+   ValidationAutoConfiguration#defaultValidator matched:
+      - @ConditionalOnMissingBean (types: jakarta.validation.Validator; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ValidationAutoConfiguration#methodValidationPostProcessor matched:
+      - @ConditionalOnMissingBean (types: org.springframework.validation.beanvalidation.MethodValidationPostProcessor; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.servlet.DispatcherServlet', 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration#formContentFilter matched:
+      - @ConditionalOnProperty (spring.mvc.formcontent.filter.enabled) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.web.filter.FormContentFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#flashMapManager matched:
+      - @ConditionalOnMissingBean (names: flashMapManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#localeResolver matched:
+      - @ConditionalOnMissingBean (names: localeResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#themeResolver matched:
+      - @ConditionalOnMissingBean (names: themeResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#defaultViewResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.InternalResourceViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#requestContextFilter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.context.request.RequestContextListener,org.springframework.web.filter.RequestContextFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#viewResolver matched:
+      - @ConditionalOnBean (types: org.springframework.web.servlet.ViewResolver; SearchStrategy: all) found beans 'defaultViewResolver', 'beanNameViewResolver', 'mvcViewResolver'; @ConditionalOnMissingBean (names: viewResolver types: org.springframework.web.servlet.view.ContentNegotiatingViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebSocketServletAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'jakarta.websocket.server.ServerContainer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   WebSocketServletAutoConfiguration.TomcatWebSocketConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.apache.catalina.startup.Tomcat', 'org.apache.tomcat.websocket.server.WsSci' (OnClassCondition)
+
+   WebSocketServletAutoConfiguration.TomcatWebSocketConfiguration#websocketServletWebServerCustomizer matched:
+      - @ConditionalOnMissingBean (names: websocketServletWebServerCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   ActiveMQAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.jms.ConnectionFactory' (OnClassCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration.JdkDynamicAutoProxyConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.aop.proxy-target-class=false) did not find property 'proxy-target-class' (OnPropertyCondition)
+
+   AopAutoConfiguration.ClassProxyingConfiguration:
+      Did not match:
+         - @ConditionalOnMissingClass found unwanted class 'org.aspectj.weaver.Advice' (OnClassCondition)
+
+   ArtemisAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.jms.ConnectionFactory' (OnClassCondition)
+
+   BatchAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.batch.core.launch.JobLauncher' (OnClassCondition)
+
+   Cache2kCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.cache2k.Cache2kBuilder' (OnClassCondition)
+
+   CacheAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.cache.interceptor.CacheAspectSupport; SearchStrategy: all) did not find any beans of type org.springframework.cache.interceptor.CacheAspectSupport (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.cache.CacheManager' (OnClassCondition)
+
+   CacheAutoConfiguration.CacheManagerEntityManagerFactoryDependsOnPostProcessor:
+      Did not match:
+         - Ancestor org.springframework.boot.autoconfigure.cache.CacheAutoConfiguration did not match (ConditionEvaluationReport.AncestorsMatchedCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean' (OnClassCondition)
+
+   CaffeineCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.github.benmanes.caffeine.cache.Caffeine' (OnClassCondition)
+
+   CassandraAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.datastax.oss.driver.api.core.CqlSession' (OnClassCondition)
+
+   CassandraDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.datastax.oss.driver.api.core.CqlSession' (OnClassCondition)
+
+   CassandraReactiveDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.datastax.oss.driver.api.core.CqlSession' (OnClassCondition)
+
+   CassandraReactiveRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.cassandra.ReactiveSession' (OnClassCondition)
+
+   CassandraRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.datastax.oss.driver.api.core.CqlSession' (OnClassCondition)
+
+   ClientHttpConnectorAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.function.client.WebClient' (OnClassCondition)
+
+   CodecsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.function.client.WebClient' (OnClassCondition)
+
+   CouchbaseAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.couchbase.client.java.Cluster' (OnClassCondition)
+
+   CouchbaseCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.couchbase.client.java.Cluster' (OnClassCondition)
+
+   CouchbaseDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.couchbase.client.java.Bucket' (OnClassCondition)
+
+   CouchbaseReactiveDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.couchbase.client.java.Cluster' (OnClassCondition)
+
+   CouchbaseReactiveRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.couchbase.client.java.Cluster' (OnClassCondition)
+
+   CouchbaseRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.couchbase.client.java.Bucket' (OnClassCondition)
+
+   DataSourceAutoConfiguration.EmbeddedDatabaseConfiguration:
+      Did not match:
+         - EmbeddedDataSource spring.datasource.url is set (DataSourceAutoConfiguration.EmbeddedDatabaseCondition)
+
+   DataSourceCheckpointRestoreConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.crac.Resource' (OnClassCondition)
+
+   DataSourceConfiguration.Dbcp2:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.commons.dbcp2.BasicDataSource' (OnClassCondition)
+
+   DataSourceConfiguration.Generic:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.type) did not find property 'spring.datasource.type' (OnPropertyCondition)
+
+   DataSourceConfiguration.OracleUcp:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'oracle.ucp.jdbc.PoolDataSourceImpl' (OnClassCondition)
+
+   DataSourceConfiguration.Tomcat:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSource' (OnClassCondition)
+
+   DataSourceJmxConfiguration.TomcatDataSourceJmxConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSourceProxy' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.CommonsDbcp2PoolDataSourceMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.commons.dbcp2.BasicDataSource' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.OracleUcpPoolDataSourceMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'oracle.ucp.jdbc.PoolDataSource' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.TomcatDataSourcePoolMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSource' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration.JdbcTransactionManagerConfiguration#transactionManager:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) found beans of type 'org.springframework.transaction.TransactionManager' transactionManager (OnBeanCondition)
+
+   DatabaseSeeder:
+      Did not match:
+         - @ConditionalOnProperty (app.database.seed-enabled=true) found different value in property 'app.database.seed-enabled' (OnPropertyCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration#multipartResolver:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans of type org.springframework.web.multipart.MultipartResolver (OnBeanCondition)
+
+   ElasticsearchClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'co.elastic.clients.elasticsearch.ElasticsearchClient' (OnClassCondition)
+
+   ElasticsearchDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.elasticsearch.client.elc.ElasticsearchTemplate' (OnClassCondition)
+
+   ElasticsearchRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.elasticsearch.repository.ElasticsearchRepository' (OnClassCondition)
+
+   ElasticsearchRestClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.elasticsearch.client.RestClientBuilder' (OnClassCondition)
+
+   EmbeddedLdapAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.unboundid.ldap.listener.InMemoryDirectoryServer' (OnClassCondition)
+
+   EmbeddedWebServerFactoryCustomizerAutoConfiguration.JettyWebServerFactoryCustomizerConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'org.eclipse.jetty.server.Server', 'org.eclipse.jetty.util.Loader', 'org.eclipse.jetty.ee10.webapp.WebAppContext' (OnClassCondition)
+
+   EmbeddedWebServerFactoryCustomizerAutoConfiguration.NettyWebServerFactoryCustomizerConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.netty.http.server.HttpServer' (OnClassCondition)
+
+   EmbeddedWebServerFactoryCustomizerAutoConfiguration.TomcatWebServerFactoryCustomizerConfiguration#tomcatVirtualThreadsProtocolHandlerCustomizer:
+      Did not match:
+         - @ConditionalOnThreading did not find VIRTUAL (OnThreadingCondition)
+
+   EmbeddedWebServerFactoryCustomizerAutoConfiguration.UndertowWebServerFactoryCustomizerConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'io.undertow.Undertow', 'org.xnio.SslClientAuthMode' (OnClassCondition)
+
+   ErrorWebFluxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.config.WebFluxConfigurer' (OnClassCondition)
+
+   FlywayAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.flywaydb.core.Flyway' (OnClassCondition)
+
+   FreeMarkerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'freemarker.template.Configuration' (OnClassCondition)
+
+   GraphQlAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlQueryByExampleAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlQuerydslAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.querydsl.core.Query' (OnClassCondition)
+
+   GraphQlRSocketAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlReactiveQueryByExampleAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlReactiveQuerydslAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.querydsl.core.Query' (OnClassCondition)
+
+   GraphQlWebFluxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlWebFluxSecurityAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlWebMvcAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GraphQlWebMvcSecurityAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   GroovyTemplateAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'groovy.text.markup.MarkupTemplateEngine' (OnClassCondition)
+
+   GsonAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.google.gson.Gson' (OnClassCondition)
+
+   GsonHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.google.gson.Gson' (OnClassCondition)
+
+   H2ConsoleAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.h2.server.web.JakartaWebServlet' (OnClassCondition)
+
+   HazelcastAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.hazelcast.core.HazelcastInstance' (OnClassCondition)
+
+   HazelcastCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.hazelcast.core.HazelcastInstance' (OnClassCondition)
+
+   HazelcastJpaDependencyAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.hazelcast.core.HazelcastInstance' (OnClassCondition)
+
+   HttpHandlerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.DispatcherHandler' (OnClassCondition)
+
+   HypermediaAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.hateoas.EntityModel' (OnClassCondition)
+
+   InfinispanCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.infinispan.spring.embedded.provider.SpringEmbeddedCacheManager' (OnClassCondition)
+
+   InfluxDbAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.influxdb.InfluxDB' (OnClassCondition)
+
+   IntegrationAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.integration.config.EnableIntegration' (OnClassCondition)
+
+   JCacheCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'javax.cache.Caching' (OnClassCondition)
+
+   JacksonHttpMessageConvertersConfiguration.MappingJackson2XmlHttpMessageConverterConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.fasterxml.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JdbcRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.jdbc.repository.config.AbstractJdbcConfiguration' (OnClassCondition)
+
+   JerseyAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.glassfish.jersey.server.spring.SpringComponentProvider' (OnClassCondition)
+
+   JmsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.jms.Message' (OnClassCondition)
+
+   JmxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.jmx.enabled=true) did not find property 'enabled' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
+
+   JndiConnectionFactoryAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.jms.core.JmsTemplate' (OnClassCondition)
+
+   JndiDataSourceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.jndi-name) did not find property 'jndi-name' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+
+   JndiJtaConfiguration:
+      Did not match:
+         - @ConditionalOnJndi JNDI environment is not available (OnJndiCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.transaction.jta.JtaTransactionManager' (OnClassCondition)
+
+   JooqAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.jooq.DSLContext' (OnClassCondition)
+
+   JpaBaseConfiguration.JpaWebConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.jpa.open-in-view=true) found different value in property 'open-in-view' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+         - found 'session' scope (OnWebApplicationCondition)
+
+   JpaRepositoriesAutoConfiguration#entityManagerFactoryBootstrapExecutorCustomizer:
+      Did not match:
+         - AnyNestedCondition 0 matched 2 did not; NestedCondition on JpaRepositoriesAutoConfiguration.BootstrapExecutorCondition.LazyBootstrapMode @ConditionalOnProperty (spring.data.jpa.repositories.bootstrap-mode=lazy) did not find property 'bootstrap-mode'; NestedCondition on JpaRepositoriesAutoConfiguration.BootstrapExecutorCondition.DeferredBootstrapMode @ConditionalOnProperty (spring.data.jpa.repositories.bootstrap-mode=deferred) did not find property 'bootstrap-mode' (JpaRepositoriesAutoConfiguration.BootstrapExecutorCondition)
+
+   JsonbAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.json.bind.Jsonb' (OnClassCondition)
+
+   JsonbHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.json.bind.Jsonb' (OnClassCondition)
+
+   KafkaAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.kafka.core.KafkaTemplate' (OnClassCondition)
+
+   LdapAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.ldap.core.ContextSource' (OnClassCondition)
+
+   LdapRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.ldap.repository.LdapRepository' (OnClassCondition)
+
+   LiquibaseAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'liquibase.change.DatabaseChange' (OnClassCondition)
+
+   MailSenderAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.mail.internet.MimeMessage' (OnClassCondition)
+
+   MailSenderValidatorAutoConfiguration:
+      Did not match:
+         - @ConditionalOnSingleCandidate did not find required type 'org.springframework.mail.javamail.JavaMailSenderImpl' (OnBeanCondition)
+
+   MessageSourceAutoConfiguration:
+      Did not match:
+         - ResourceBundle did not find bundle with basename messages (MessageSourceAutoConfiguration.ResourceBundleCondition)
+
+   MongoAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.mongodb.client.MongoClient' (OnClassCondition)
+
+   MongoDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.mongodb.client.MongoClient' (OnClassCondition)
+
+   MongoReactiveAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.mongodb.reactivestreams.client.MongoClient' (OnClassCondition)
+
+   MongoReactiveDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.mongodb.reactivestreams.client.MongoClient' (OnClassCondition)
+
+   MongoReactiveRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.mongodb.reactivestreams.client.MongoClient' (OnClassCondition)
+
+   MongoRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.mongodb.client.MongoClient' (OnClassCondition)
+
+   MustacheAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.samskivert.mustache.Mustache' (OnClassCondition)
+
+   Neo4jAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.neo4j.driver.Driver' (OnClassCondition)
+
+   Neo4jDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.neo4j.driver.Driver' (OnClassCondition)
+
+   Neo4jReactiveDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.neo4j.driver.Driver' (OnClassCondition)
+
+   Neo4jReactiveRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.neo4j.driver.Driver' (OnClassCondition)
+
+   Neo4jRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.neo4j.driver.Driver' (OnClassCondition)
+
+   NettyAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.netty.util.NettyRuntime' (OnClassCondition)
+
+   OAuth2AuthorizationServerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.oauth2.server.authorization.OAuth2Authorization' (OnClassCondition)
+
+   OAuth2AuthorizationServerJwtAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.oauth2.server.authorization.OAuth2Authorization' (OnClassCondition)
+
+   OAuth2ClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.oauth2.client.registration.ClientRegistration' (OnClassCondition)
+
+   OAuth2ResourceServerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken' (OnClassCondition)
+
+   ProjectInfoAutoConfiguration#buildProperties:
+      Did not match:
+         - @ConditionalOnResource did not find resource '${spring.info.build.location:classpath:META-INF/build-info.properties}' (OnResourceCondition)
+
+   ProjectInfoAutoConfiguration#gitProperties:
+      Did not match:
+         - GitResource did not find git info at classpath:git.properties (ProjectInfoAutoConfiguration.GitResourceAvailableCondition)
+
+   PulsarAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.pulsar.client.api.PulsarClient' (OnClassCondition)
+
+   PulsarReactiveAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.pulsar.client.api.PulsarClient' (OnClassCondition)
+
+   QuartzAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.quartz.Scheduler' (OnClassCondition)
+
+   R2dbcAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.r2dbc.spi.ConnectionFactory' (OnClassCondition)
+
+   R2dbcDataAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.r2dbc.core.R2dbcEntityTemplate' (OnClassCondition)
+
+   R2dbcInitializationConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'io.r2dbc.spi.ConnectionFactory', 'org.springframework.r2dbc.connection.init.DatabasePopulator' (OnClassCondition)
+
+   R2dbcRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.r2dbc.spi.ConnectionFactory' (OnClassCondition)
+
+   R2dbcTransactionManagerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.r2dbc.connection.R2dbcTransactionManager' (OnClassCondition)
+
+   RSocketGraphQlClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'graphql.GraphQL' (OnClassCondition)
+
+   RSocketMessagingAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.rsocket.RSocket' (OnClassCondition)
+
+   RSocketRequesterAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.rsocket.RSocket' (OnClassCondition)
+
+   RSocketSecurityAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.rsocket.core.SecuritySocketAcceptorInterceptor' (OnClassCondition)
+
+   RSocketServerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.rsocket.core.RSocketServer' (OnClassCondition)
+
+   RSocketStrategiesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.netty.buffer.PooledByteBufAllocator' (OnClassCondition)
+
+   RabbitAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.rabbitmq.client.Channel' (OnClassCondition)
+
+   ReactiveElasticsearchClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'co.elastic.clients.transport.ElasticsearchTransport' (OnClassCondition)
+
+   ReactiveElasticsearchRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.core.publisher.Mono' (OnClassCondition)
+
+   ReactiveMultipartAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.config.WebFluxConfigurer' (OnClassCondition)
+
+   ReactiveOAuth2ClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.core.publisher.Flux' (OnClassCondition)
+
+   ReactiveOAuth2ResourceServerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnWebApplication did not find reactive web application classes (OnWebApplicationCondition)
+
+   ReactiveSecurityAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.core.publisher.Flux' (OnClassCondition)
+
+   ReactiveUserDetailsServiceAutoConfiguration:
+      Did not match:
+         - AnyNestedCondition 0 matched 2 did not; NestedCondition on ReactiveUserDetailsServiceAutoConfiguration.RSocketEnabledOrReactiveWebApplication.ReactiveWebApplicationCondition did not find reactive web application classes; NestedCondition on ReactiveUserDetailsServiceAutoConfiguration.RSocketEnabledOrReactiveWebApplication.RSocketSecurityEnabledCondition @ConditionalOnBean (types: org.springframework.messaging.rsocket.annotation.support.RSocketMessageHandler; SearchStrategy: all) did not find any beans of type org.springframework.messaging.rsocket.annotation.support.RSocketMessageHandler (ReactiveUserDetailsServiceAutoConfiguration.RSocketEnabledOrReactiveWebApplication)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.authentication.ReactiveAuthenticationManager' (OnClassCondition)
+         - AnyNestedCondition 1 matched 2 did not; NestedCondition on ReactiveUserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.PasswordConfigured @ConditionalOnProperty (spring.security.user.password) did not find property 'password'; NestedCondition on ReactiveUserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.NameConfigured @ConditionalOnProperty (spring.security.user.name) did not find property 'name'; NestedCondition on ReactiveUserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.MissingAlternative @ConditionalOnMissingClass did not find unwanted classes 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository', 'org.springframework.security.oauth2.server.resource.introspection.ReactiveOpaqueTokenIntrospector' (ReactiveUserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured)
+
+   ReactiveWebServerFactoryAutoConfiguration:
+      Did not match:
+         - @ConditionalOnWebApplication did not find reactive web application classes (OnWebApplicationCondition)
+
+   ReactorAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.core.publisher.Hooks' (OnClassCondition)
+
+   RedisAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.redis.core.RedisOperations' (OnClassCondition)
+
+   RedisCacheConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.redis.connection.RedisConnectionFactory' (OnClassCondition)
+
+   RedisReactiveAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.core.publisher.Flux' (OnClassCondition)
+
+   RedisRepositoriesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.redis.repository.configuration.EnableRedisRepositories' (OnClassCondition)
+
+   RepositoryRestMvcAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguration' (OnClassCondition)
+
+   Saml2RelyingPartyAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.saml2.provider.service.registration.RelyingPartyRegistrationRepository' (OnClassCondition)
+
+   SecurityDataConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.security.data.repository.query.SecurityEvaluationContextExtension' (OnClassCondition)
+
+   SendGridAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.sendgrid.SendGrid' (OnClassCondition)
+
+   ServletWebServerFactoryAutoConfiguration.ForwardedHeaderFilterConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (server.forward-headers-strategy=framework) did not find property 'server.forward-headers-strategy' (OnPropertyCondition)
+
+   ServletWebServerFactoryConfiguration.EmbeddedJetty:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'org.eclipse.jetty.server.Server', 'org.eclipse.jetty.util.Loader', 'org.eclipse.jetty.ee10.webapp.WebAppContext' (OnClassCondition)
+
+   ServletWebServerFactoryConfiguration.EmbeddedUndertow:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'io.undertow.Undertow', 'org.xnio.SslClientAuthMode' (OnClassCondition)
+
+   SessionAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.session.Session' (OnClassCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.application.admin.enabled=true) did not find property 'enabled' (OnPropertyCondition)
+
+   SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration:
+      Did not match:
+         - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' securityFilterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   TaskExecutorConfigurations.SimpleAsyncTaskExecutorBuilderConfiguration#simpleAsyncTaskExecutorBuilderVirtualThreads:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder; SearchStrategy: all) found beans of type 'org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder' simpleAsyncTaskExecutorBuilder (OnBeanCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration#applicationTaskExecutorVirtualThreads:
+      Did not match:
+         - @ConditionalOnThreading did not find VIRTUAL (OnThreadingCondition)
+
+   TaskSchedulingConfigurations.SimpleAsyncTaskSchedulerBuilderConfiguration#simpleAsyncTaskSchedulerBuilderVirtualThreads:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder; SearchStrategy: all) found beans of type 'org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder' simpleAsyncTaskSchedulerBuilder (OnBeanCondition)
+
+   TaskSchedulingConfigurations.TaskSchedulerConfiguration#taskSchedulerVirtualThreads:
+      Did not match:
+         - @ConditionalOnThreading did not find VIRTUAL (OnThreadingCondition)
+
+   ThymeleafAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.thymeleaf.spring6.SpringTemplateEngine' (OnClassCondition)
+
+   TransactionAutoConfiguration#transactionalOperator:
+      Did not match:
+         - @ConditionalOnSingleCandidate (types: org.springframework.transaction.ReactiveTransactionManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration.AspectJTransactionManagementConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.transaction.aspectj.AbstractTransactionAspect; SearchStrategy: all) did not find any beans of type org.springframework.transaction.aspectj.AbstractTransactionAspect (OnBeanCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration.JdkDynamicAutoProxyConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.aop.proxy-target-class=false) did not find property 'proxy-target-class' (OnPropertyCondition)
+
+   UserDetailsServiceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.security.authentication.AuthenticationManager,org.springframework.security.authentication.AuthenticationProvider,org.springframework.security.core.userdetails.UserDetailsService,org.springframework.security.authentication.AuthenticationManagerResolver,org.springframework.security.oauth2.jwt.JwtDecoder; SearchStrategy: all) found beans of type 'org.springframework.security.authentication.AuthenticationManager' authenticationManager and found beans of type 'org.springframework.security.core.userdetails.UserDetailsService' customUserDetailsService and found beans of type 'org.springframework.security.authentication.AuthenticationProvider' authenticationProvider (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.authentication.AuthenticationManager' (OnClassCondition)
+         - AnyNestedCondition 1 matched 2 did not; NestedCondition on UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.PasswordConfigured @ConditionalOnProperty (spring.security.user.password) did not find property 'password'; NestedCondition on UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.NameConfigured @ConditionalOnProperty (spring.security.user.name) did not find property 'name'; NestedCondition on UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.MissingAlternative @ConditionalOnMissingClass did not find unwanted classes 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository', 'org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector', 'org.springframework.security.saml2.provider.service.registration.RelyingPartyRegistrationRepository' (UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured)
+
+   WebClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.function.client.WebClient' (OnClassCondition)
+
+   WebFluxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.reactive.config.WebFluxConfigurer' (OnClassCondition)
+
+   WebMvcAutoConfiguration#hiddenHttpMethodFilter:
+      Did not match:
+         - @ConditionalOnProperty (spring.mvc.hiddenmethod.filter.enabled) did not find property 'enabled' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration.ProblemDetailsErrorHandlingConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.mvc.problemdetails.enabled=true) did not find property 'enabled' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration.ResourceChainCustomizerConfiguration:
+      Did not match:
+         - @ConditionalOnEnabledResourceChain did not find class org.webjars.WebJarAssetLocator (OnEnabledResourceChainCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#beanNameViewResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.BeanNameViewResolver; SearchStrategy: all) found beans of type 'org.springframework.web.servlet.view.BeanNameViewResolver' beanNameViewResolver (OnBeanCondition)
+
+   WebServiceTemplateAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.oxm.Marshaller' (OnClassCondition)
+
+   WebServicesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.ws.transport.http.MessageDispatcherServlet' (OnClassCondition)
+
+   WebSessionIdResolverAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'reactor.core.publisher.Mono' (OnClassCondition)
+
+   WebSocketMessagingAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer' (OnClassCondition)
+
+   WebSocketReactiveAutoConfiguration:
+      Did not match:
+         - @ConditionalOnWebApplication did not find reactive web application classes (OnWebApplicationCondition)
+
+   WebSocketServletAutoConfiguration.JettyWebSocketConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer' (OnClassCondition)
+
+   WebSocketServletAutoConfiguration.UndertowWebSocketConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.undertow.websockets.jsr.Bootstrap' (OnClassCondition)
+
+   XADataSourceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.boot.jdbc.XADataSourceWrapper; SearchStrategy: all) did not find any beans of type org.springframework.boot.jdbc.XADataSourceWrapper (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'jakarta.transaction.TransactionManager', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfiguration
+
+    org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration
+
+    org.springframework.boot.autoconfigure.context.LifecycleAutoConfiguration
+
+    org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration
+
+    org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration
+
+    org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration
+
+
+
+2026-04-21T17:44:55.846+08:00  INFO 16264 --- [           main] c.campus.trade.CampusTradeApplication    : Started CampusTradeApplication in 12.321 seconds (process running for 13.186)
+2026-04-21T17:44:55.849+08:00 DEBUG 16264 --- [           main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
+2026-04-21T17:44:55.855+08:00 DEBUG 16264 --- [           main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
+2026-04-21T17:44:55.856+08:00 DEBUG 16264 --- [           main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT COUNT(1)
+FROM USER_TAB_COLUMNS
+WHERE TABLE_NAME = ?
+  AND COLUMN_NAME = ?
+]
+2026-04-21T17:44:55.903+08:00 DEBUG 16264 --- [           main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
+2026-04-21T17:44:55.903+08:00 DEBUG 16264 --- [           main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT COUNT(1)
+FROM USER_TAB_COLUMNS
+WHERE TABLE_NAME = ?
+  AND COLUMN_NAME = ?
+]
+2026-04-21T17:44:55.905+08:00 DEBUG 16264 --- [           main] o.s.jdbc.core.JdbcTemplate               : Executing SQL update [    UPDATE CHAT_MESSAGE m
+    SET OFFER_PRODUCT_ID = (
+        SELECT c.PRODUCT_ID
+        FROM CHAT_CONVERSATION c
+        WHERE c.CONVERSATION_ID = m.CONVERSATION_ID
+    )
+    WHERE m.MESSAGE_TYPE = 'OFFER_CARD'
+      AND m.OFFER_PRICE IS NOT NULL
+      AND m.OFFER_PRODUCT_ID IS NULL
+]
+2026-04-21T17:44:55.906+08:00 DEBUG 16264 --- [           main] o.s.jdbc.core.JdbcTemplate               : Executing SQL update [    UPDATE CHAT_MESSAGE m
+    SET OFFER_PRODUCT_NAME = (
+        SELECT p.PRODUCT_NAME
+        FROM CHAT_CONVERSATION c
+        JOIN PRODUCT p ON p.PRODUCT_ID = c.PRODUCT_ID
+        WHERE c.CONVERSATION_ID = m.CONVERSATION_ID
+    )
+    WHERE m.MESSAGE_TYPE = 'OFFER_CARD'
+      AND m.OFFER_PRICE IS NOT NULL
+      AND m.OFFER_PRODUCT_NAME IS NULL
+]
+2026-04-21T17:44:55.908+08:00 DEBUG 16264 --- [           main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2026-04-21T17:44:55.946+08:00  WARN 16264 --- [   scheduling-1] o.h.s.r.j.i.DeferredResultSetAccess      : HHH000444: Encountered request for locking however dialect reports that database prefers locking be done in a separate select (follow-on locking); results will be locked after initial query executes
+2026-04-21T17:44:55.969+08:00 DEBUG 16264 --- [   scheduling-1] org.hibernate.SQL                        : 
+    select
+        distinct to1_0.order_id,
+        to1_0.buyer_id,
+        b1_0.user_id,
+        b1_0.email,
+        b1_0.password,
+        b1_0.phone,
+        b1_0.register_time,
+        b1_0.role,
+        b1_0.username,
+        to1_0.expire_time,
+        i1_0.order_id,
+        i1_0.item_id,
+        i1_0.price,
+        i1_0.product_id,
+        p1_0.product_id,
+        p1_0.audit_comment,
+        p1_0.category_id,
+        c1_0.category_id,
+        c1_0.category_name,
+        p1_0.create_time,
+        p1_0.description,
+        p1_0.image_type,
+        p1_0.listing_type,
+        p1_0.price,
+        p1_0.product_image,
+        p1_0.product_name,
+        p1_0.reserved_quantity,
+        p1_0.seller_id,
+        s1_0.user_id,
+        s1_0.email,
+        s1_0.password,
+        s1_0.phone,
+        s1_0.register_time,
+        s1_0.role,
+        s1_0.username,
+        p1_0.sold_quantity,
+        p1_0.status,
+        p1_0.total_quantity,
+        i1_0.quantity,
+        to1_0.order_remark,
+        to1_0.order_status,
+        to1_0.order_time,
+        to1_0.total_price 
+    from
+        orders to1_0 
+    left join
+        user_info b1_0 
+            on b1_0.user_id=to1_0.buyer_id 
+    left join
+        order_item i1_0 
+            on to1_0.order_id=i1_0.order_id 
+    left join
+        product p1_0 
+            on p1_0.product_id=i1_0.product_id 
+    left join
+        user_info s1_0 
+            on s1_0.user_id=p1_0.seller_id 
+    left join
+        category c1_0 
+            on c1_0.category_id=p1_0.category_id 
+    where
+        to1_0.order_status=? 
+        and to1_0.expire_time is not null 
+        and to1_0.expire_time<=? 
+    order by
+        to1_0.expire_time,
+        to1_0.order_id
+2026-04-21T17:45:20.863+08:00  INFO 16264 --- [io-18081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-21T17:45:20.865+08:00  INFO 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-21T17:45:20.865+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2026-04-21T17:45:20.866+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2026-04-21T17:45:20.867+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
+2026-04-21T17:45:20.869+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@45d58964
+2026-04-21T17:45:20.870+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@404479f1
+2026-04-21T17:45:20.870+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-04-21T17:45:20.871+08:00  INFO 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2026-04-21T17:45:20.898+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/login", parameters={}
+2026-04-21T17:45:20.901+08:00 DEBUG 16264 --- [io-18081-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.campus.trade.controller.AuthController#login(LoginRequest, HttpServletRequest)
+2026-04-21T17:45:21.062+08:00 DEBUG 16264 --- [io-18081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [AuthDtos.LoginRequest(username=admin, password=123456)]
+2026-04-21T17:45:21.213+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        ui1_0.user_id,
+        ui1_0.email,
+        ui1_0.password,
+        ui1_0.phone,
+        ui1_0.register_time,
+        ui1_0.role,
+        ui1_0.username 
+    from
+        user_info ui1_0 
+    where
+        ui1_0.username=?
+2026-04-21T17:45:21.304+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        ui1_0.user_id,
+        ui1_0.email,
+        ui1_0.password,
+        ui1_0.phone,
+        ui1_0.register_time,
+        ui1_0.role,
+        ui1_0.username 
+    from
+        user_info ui1_0 
+    where
+        ui1_0.username=?
+2026-04-21T17:45:21.435+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        session_seq.nextval 
+    from
+        dual
+2026-04-21T17:45:21.461+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    insert 
+    into
+        user_session
+        (client_info, expire_time, ip_address, login_time, logout_time, revoke_reason, status, token, user_id, session_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-04-21T17:45:21.484+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        avg((((coalesce(r1_0.description_match_score, r1_0.rating)+coalesce(r1_0.communication_score, r1_0.rating))+coalesce(r1_0.punctuality_score, r1_0.rating))/3.0)),
+        avg(coalesce(r1_0.description_match_score, r1_0.rating)),
+        avg(coalesce(r1_0.communication_score, r1_0.rating)),
+        avg(coalesce(r1_0.punctuality_score, r1_0.rating)),
+        count(r1_0.review_id),
+        count(case 
+            when coalesce(r1_0.rating, 0)>=4 
+                then r1_0.review_id 
+            else null 
+    end),
+    count(case 
+        when coalesce(r1_0.rating, 0)<=2 
+            then r1_0.review_id 
+        else null 
+end) 
+from
+    review r1_0 
+join
+    product p1_0 
+        on p1_0.product_id=r1_0.product_id 
+where
+    p1_0.seller_id in (?) 
+group by
+    p1_0.seller_id
+2026-04-21T17:45:21.489+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        count(distinct to1_0.order_id),
+        count(distinct case 
+            when to1_0.order_status=? 
+                then to1_0.order_id 
+            else null 
+    end),
+    count(distinct case 
+        when to1_0.order_status=? 
+            then to1_0.order_id 
+        else null 
+end) 
+from
+    orders to1_0 
+join
+    order_item i1_0 
+        on to1_0.order_id=i1_0.order_id 
+join
+    product p1_0 
+        on p1_0.product_id=i1_0.product_id 
+where
+    p1_0.seller_id in (?) 
+group by
+    p1_0.seller_id
+2026-04-21T17:45:21.494+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        count(p1_0.product_id),
+        sum(case 
+            when p1_0.listing_type=? 
+                then 1 
+            else 0 
+    end),
+    sum(case 
+        when p1_0.listing_type=? 
+            then 1 
+        else 0 
+end),
+sum(case 
+    when p1_0.status=? 
+        then 1 
+    else 0 
+end),
+sum(case 
+    when p1_0.status=? 
+        then 1 
+    else 0 
+end),
+sum(case 
+    when p1_0.listing_type=? 
+        then coalesce(p1_0.total_quantity, 1) 
+    else 0 
+end),
+sum(case 
+    when p1_0.listing_type=? 
+        then coalesce(p1_0.sold_quantity, 0) 
+    else 0 
+end) 
+from
+    product p1_0 
+where
+    p1_0.seller_id in (?) 
+group by
+    p1_0.seller_id
+2026-04-21T17:45:21.498+08:00 DEBUG 16264 --- [io-18081-exec-1] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        count(distinct r1_0.product_id) 
+    from
+        report r1_0 
+    join
+        product p1_0 
+            on p1_0.product_id=r1_0.product_id 
+    where
+        p1_0.seller_id in (?) 
+        and r1_0.status=? 
+    group by
+        p1_0.seller_id
+2026-04-21T17:45:21.530+08:00 DEBUG 16264 --- [io-18081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-04-21T17:45:21.546+08:00 DEBUG 16264 --- [io-18081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Writing [AuthResponse[token=eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJ1c2VySWQiOjk2LCJqdGkiOiJjOGVmZGVlYy1j (truncated)...]
+2026-04-21T17:45:21.553+08:00 DEBUG 16264 --- [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-04-21T17:45:21.615+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        ui1_0.user_id,
+        ui1_0.email,
+        ui1_0.password,
+        ui1_0.phone,
+        ui1_0.register_time,
+        ui1_0.role,
+        ui1_0.username 
+    from
+        user_info ui1_0 
+    where
+        ui1_0.username=?
+2026-04-21T17:45:21.626+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        us1_0.session_id,
+        us1_0.client_info,
+        us1_0.expire_time,
+        us1_0.ip_address,
+        us1_0.login_time,
+        us1_0.logout_time,
+        us1_0.revoke_reason,
+        us1_0.status,
+        us1_0.token,
+        us1_0.user_id,
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.register_time,
+        u1_0.role,
+        u1_0.username 
+    from
+        user_session us1_0 
+    join
+        user_info u1_0 
+            on u1_0.user_id=us1_0.user_id 
+    where
+        us1_0.token=?
+2026-04-21T17:45:21.630+08:00 DEBUG 16264 --- [io-18081-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/api/ai/product-insight-assistant/summary", parameters={}
+2026-04-21T17:45:21.631+08:00 DEBUG 16264 --- [io-18081-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.campus.trade.controller.AiController#generateProductInsightSummary(ProductInsightAssistantRequest, UserInfo)
+2026-04-21T17:45:21.634+08:00 DEBUG 16264 --- [io-18081-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [AiDtos.ProductInsightAssistantRequest(focusQuestion=????????????)]
+2026-04-21T17:45:21.638+08:00 DEBUG 16264 --- [io-18081-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT PRODUCT_ID, PRODUCT_NAME, SALES
+FROM HOT_PRODUCTS
+ORDER BY SALES DESC, PRODUCT_ID DESC
+]
+2026-04-21T17:45:21.648+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        p1_0.category_id,
+        c1_0.category_name,
+        coalesce(sum(oi1_0.quantity), 0) 
+    from
+        order_item oi1_0 
+    join
+        product p1_0 
+            on p1_0.product_id=oi1_0.product_id 
+    join
+        category c1_0 
+            on c1_0.category_id=p1_0.category_id 
+    group by
+        p1_0.category_id,
+        c1_0.category_name 
+    order by
+        coalesce(sum(oi1_0.quantity), 0) desc
+2026-04-21T17:45:21.660+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        p1_0.product_id,
+        p1_0.audit_comment,
+        p1_0.category_id,
+        c1_0.category_id,
+        c1_0.category_name,
+        p1_0.create_time,
+        p1_0.description,
+        p1_0.image_type,
+        p1_0.listing_type,
+        p1_0.price,
+        p1_0.product_image,
+        p1_0.product_name,
+        p1_0.reserved_quantity,
+        p1_0.seller_id,
+        s1_0.user_id,
+        s1_0.email,
+        s1_0.password,
+        s1_0.phone,
+        s1_0.register_time,
+        s1_0.role,
+        s1_0.username,
+        p1_0.sold_quantity,
+        p1_0.status,
+        p1_0.total_quantity 
+    from
+        product p1_0 
+    join
+        category c1_0 
+            on c1_0.category_id=p1_0.category_id 
+    join
+        user_info s1_0 
+            on s1_0.user_id=p1_0.seller_id 
+    where
+        (
+            ? is null 
+            or p1_0.status=?
+        ) 
+        and (
+            ? is null 
+            or p1_0.listing_type=?
+        ) 
+        and (
+            ? is null 
+            or p1_0.category_id=?
+        ) 
+        and (
+            ? is null 
+            or p1_0.seller_id=?
+        ) 
+        and (
+            ? is null 
+            or lower(p1_0.product_name) like lower(('%'||?||'%')) 
+            or lower(p1_0.description) like lower(('%'||?||'%'))
+        ) 
+    order by
+        p1_0.create_time desc
+2026-04-21T17:45:21.679+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        avg((((coalesce(r1_0.description_match_score, r1_0.rating)+coalesce(r1_0.communication_score, r1_0.rating))+coalesce(r1_0.punctuality_score, r1_0.rating))/3.0)),
+        avg(coalesce(r1_0.description_match_score, r1_0.rating)),
+        avg(coalesce(r1_0.communication_score, r1_0.rating)),
+        avg(coalesce(r1_0.punctuality_score, r1_0.rating)),
+        count(r1_0.review_id),
+        count(case 
+            when coalesce(r1_0.rating, 0)>=4 
+                then r1_0.review_id 
+            else null 
+    end),
+    count(case 
+        when coalesce(r1_0.rating, 0)<=2 
+            then r1_0.review_id 
+        else null 
+end) 
+from
+    review r1_0 
+join
+    product p1_0 
+        on p1_0.product_id=r1_0.product_id 
+where
+    p1_0.seller_id in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) 
+group by
+    p1_0.seller_id
+2026-04-21T17:45:21.694+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        count(distinct to1_0.order_id),
+        count(distinct case 
+            when to1_0.order_status=? 
+                then to1_0.order_id 
+            else null 
+    end),
+    count(distinct case 
+        when to1_0.order_status=? 
+            then to1_0.order_id 
+        else null 
+end) 
+from
+    orders to1_0 
+join
+    order_item i1_0 
+        on to1_0.order_id=i1_0.order_id 
+join
+    product p1_0 
+        on p1_0.product_id=i1_0.product_id 
+where
+    p1_0.seller_id in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) 
+group by
+    p1_0.seller_id
+2026-04-21T17:45:21.702+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        count(p1_0.product_id),
+        sum(case 
+            when p1_0.listing_type=? 
+                then 1 
+            else 0 
+    end),
+    sum(case 
+        when p1_0.listing_type=? 
+            then 1 
+        else 0 
+end),
+sum(case 
+    when p1_0.status=? 
+        then 1 
+    else 0 
+end),
+sum(case 
+    when p1_0.status=? 
+        then 1 
+    else 0 
+end),
+sum(case 
+    when p1_0.listing_type=? 
+        then coalesce(p1_0.total_quantity, 1) 
+    else 0 
+end),
+sum(case 
+    when p1_0.listing_type=? 
+        then coalesce(p1_0.sold_quantity, 0) 
+    else 0 
+end) 
+from
+    product p1_0 
+where
+    p1_0.seller_id in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) 
+group by
+    p1_0.seller_id
+2026-04-21T17:45:21.709+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        p1_0.seller_id,
+        count(distinct r1_0.product_id) 
+    from
+        report r1_0 
+    join
+        product p1_0 
+            on p1_0.product_id=r1_0.product_id 
+    where
+        p1_0.seller_id in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) 
+        and r1_0.status=? 
+    group by
+        p1_0.seller_id
+2026-04-21T17:45:21.717+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        coalesce(sum(to1_0.total_price), 0) 
+    from
+        orders to1_0 
+    where
+        to1_0.order_status<>'已取消'
+2026-04-21T17:45:21.724+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        user_info ui1_0
+2026-04-21T17:45:21.727+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        product p1_0
+2026-04-21T17:45:21.730+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        count(p1_0.product_id) 
+    from
+        product p1_0 
+    where
+        p1_0.status=?
+2026-04-21T17:45:21.733+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        orders to1_0
+2026-04-21T17:45:21.735+08:00 DEBUG 16264 --- [io-18081-exec-2] org.hibernate.SQL                        : 
+    select
+        count(r1_0.report_id) 
+    from
+        report r1_0 
+    where
+        r1_0.status=?
+2026-04-21T17:45:48.623+08:00  INFO 16264 --- [io-18081-exec-2] c.c.trade.service.DeepSeekChatService    : AI assistant HTTP request succeeded assistant=product-insight-assistant attempt=1 status=200 durationMs=26865
+2026-04-21T17:45:48.642+08:00  INFO 16264 --- [io-18081-exec-2] c.c.trade.service.DeepSeekChatService    : AI assistant completed assistant=product-insight-assistant attempt=1 model=deepseek-chat finishReason=stop
+2026-04-21T17:45:48.695+08:00 DEBUG 16264 --- [io-18081-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-04-21T17:45:48.700+08:00 DEBUG 16264 --- [io-18081-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Writing [ProductInsightAssistantResponse[dataScope=基于当前累计订单、在售库存、上架时长和分类销量快照生成，仅供管理员人工判断，不会自动改动任何业务数据。, gener (truncated)...]
+2026-04-21T17:45:48.703+08:00 DEBUG 16264 --- [io-18081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-04-21T17:45:48.710+08:00 DEBUG 16264 --- [io-18081-exec-3] org.hibernate.SQL                        : 
+    select
+        ui1_0.user_id,
+        ui1_0.email,
+        ui1_0.password,
+        ui1_0.phone,
+        ui1_0.register_time,
+        ui1_0.role,
+        ui1_0.username 
+    from
+        user_info ui1_0 
+    where
+        ui1_0.username=?
+2026-04-21T17:45:48.715+08:00 DEBUG 16264 --- [io-18081-exec-3] org.hibernate.SQL                        : 
+    select
+        us1_0.session_id,
+        us1_0.client_info,
+        us1_0.expire_time,
+        us1_0.ip_address,
+        us1_0.login_time,
+        us1_0.logout_time,
+        us1_0.revoke_reason,
+        us1_0.status,
+        us1_0.token,
+        us1_0.user_id,
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.register_time,
+        u1_0.role,
+        u1_0.username 
+    from
+        user_session us1_0 
+    join
+        user_info u1_0 
+            on u1_0.user_id=us1_0.user_id 
+    where
+        us1_0.token=?
+2026-04-21T17:45:48.718+08:00 DEBUG 16264 --- [io-18081-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/api/ai/oracle-insight-assistant/query", parameters={}
+2026-04-21T17:45:48.719+08:00 DEBUG 16264 --- [io-18081-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.campus.trade.controller.AiController#queryOracleInsight(OracleInsightAssistantRequest, UserInfo)
+2026-04-21T17:45:48.721+08:00 DEBUG 16264 --- [io-18081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [AiDtos.OracleInsightAssistantRequest(question=?? agent ???????, scope=AGENT, startTime=null, endTime (truncated)...]
+2026-04-21T17:45:48.724+08:00 DEBUG 16264 --- [io-18081-exec-3] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
+2026-04-21T17:45:48.725+08:00 DEBUG 16264 --- [io-18081-exec-3] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT *
+FROM (
+    SELECT AUDIT_ID,
+           ENTITY_KEY,
+           ACTION_TYPE,
+           DB_USER_NAME,
+           CLIENT_IDENTIFIER,
+           MODULE_NAME,
+           ACTION_NAME,
+           CHANGED_AT,
+           DBMS_LOB.SUBSTR(OLD_DATA, ?, 1) AS OLD_DATA_PREVIEW,
+           DBMS_LOB.SUBSTR(NEW_DATA, ?, 1) AS NEW_DATA_PREVIEW,
+           REMARK
+    FROM BUSINESS_AUDIT_LOG
+    WHERE ENTITY_TYPE = ?
+    ORDER BY CHANGED_AT DESC, AUDIT_ID DESC
+)
+WHERE ROWNUM <= ?
+]
+2026-04-21T17:45:55.985+08:00  WARN 16264 --- [   scheduling-1] o.h.s.r.j.i.DeferredResultSetAccess      : HHH000444: Encountered request for locking however dialect reports that database prefers locking be done in a separate select (follow-on locking); results will be locked after initial query executes
+2026-04-21T17:45:55.986+08:00 DEBUG 16264 --- [   scheduling-1] org.hibernate.SQL                        : 
+    select
+        distinct to1_0.order_id,
+        to1_0.buyer_id,
+        b1_0.user_id,
+        b1_0.email,
+        b1_0.password,
+        b1_0.phone,
+        b1_0.register_time,
+        b1_0.role,
+        b1_0.username,
+        to1_0.expire_time,
+        i1_0.order_id,
+        i1_0.item_id,
+        i1_0.price,
+        i1_0.product_id,
+        p1_0.product_id,
+        p1_0.audit_comment,
+        p1_0.category_id,
+        c1_0.category_id,
+        c1_0.category_name,
+        p1_0.create_time,
+        p1_0.description,
+        p1_0.image_type,
+        p1_0.listing_type,
+        p1_0.price,
+        p1_0.product_image,
+        p1_0.product_name,
+        p1_0.reserved_quantity,
+        p1_0.seller_id,
+        s1_0.user_id,
+        s1_0.email,
+        s1_0.password,
+        s1_0.phone,
+        s1_0.register_time,
+        s1_0.role,
+        s1_0.username,
+        p1_0.sold_quantity,
+        p1_0.status,
+        p1_0.total_quantity,
+        i1_0.quantity,
+        to1_0.order_remark,
+        to1_0.order_status,
+        to1_0.order_time,
+        to1_0.total_price 
+    from
+        orders to1_0 
+    left join
+        user_info b1_0 
+            on b1_0.user_id=to1_0.buyer_id 
+    left join
+        order_item i1_0 
+            on to1_0.order_id=i1_0.order_id 
+    left join
+        product p1_0 
+            on p1_0.product_id=i1_0.product_id 
+    left join
+        user_info s1_0 
+            on s1_0.user_id=p1_0.seller_id 
+    left join
+        category c1_0 
+            on c1_0.category_id=p1_0.category_id 
+    where
+        to1_0.order_status=? 
+        and to1_0.expire_time is not null 
+        and to1_0.expire_time<=? 
+    order by
+        to1_0.expire_time,
+        to1_0.order_id
+2026-04-21T17:46:04.950+08:00  INFO 16264 --- [io-18081-exec-3] c.c.trade.service.DeepSeekChatService    : AI assistant HTTP request succeeded assistant=oracle-insight-assistant attempt=1 status=200 durationMs=16205
+2026-04-21T17:46:04.953+08:00  INFO 16264 --- [io-18081-exec-3] c.c.trade.service.DeepSeekChatService    : AI assistant completed assistant=oracle-insight-assistant attempt=1 model=deepseek-chat finishReason=stop
+2026-04-21T17:46:04.972+08:00 DEBUG 16264 --- [io-18081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-04-21T17:46:04.982+08:00 DEBUG 16264 --- [io-18081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [OracleInsightAssistantResponse[dataScope=本次回答仅基于后端受控工具即时读取的 Oracle 快照与业务聚合结果生成，模型不会直接执行 SQL，也不会自动修改订 (truncated)...]
+2026-04-21T17:46:04.986+08:00 DEBUG 16264 --- [io-18081-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-04-21T17:46:04.995+08:00 DEBUG 16264 --- [io-18081-exec-4] org.hibernate.SQL                        : 
+    select
+        ui1_0.user_id,
+        ui1_0.email,
+        ui1_0.password,
+        ui1_0.phone,
+        ui1_0.register_time,
+        ui1_0.role,
+        ui1_0.username 
+    from
+        user_info ui1_0 
+    where
+        ui1_0.username=?
+2026-04-21T17:46:04.999+08:00 DEBUG 16264 --- [io-18081-exec-4] org.hibernate.SQL                        : 
+    select
+        us1_0.session_id,
+        us1_0.client_info,
+        us1_0.expire_time,
+        us1_0.ip_address,
+        us1_0.login_time,
+        us1_0.logout_time,
+        us1_0.revoke_reason,
+        us1_0.status,
+        us1_0.token,
+        us1_0.user_id,
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.register_time,
+        u1_0.role,
+        u1_0.username 
+    from
+        user_session us1_0 
+    join
+        user_info u1_0 
+            on u1_0.user_id=us1_0.user_id 
+    where
+        us1_0.token=?
+2026-04-21T17:46:05.004+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/api/admin/database/oracle-features", parameters={}
+2026-04-21T17:46:05.004+08:00 DEBUG 16264 --- [io-18081-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.campus.trade.controller.AdminController#oracleFeatures()
+2026-04-21T17:46:05.006+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT USER FROM DUAL]
+2026-04-21T17:46:05.007+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT DEFAULT_TABLESPACE FROM USER_USERS]
+2026-04-21T17:46:05.009+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT TABLE_NAME FROM USER_TABLES ORDER BY TABLE_NAME]
+2026-04-21T17:46:05.025+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT CONSTRAINT_NAME FROM USER_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'P' ORDER BY CONSTRAINT_NAME]
+2026-04-21T17:46:05.092+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT CONSTRAINT_NAME FROM USER_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'R' ORDER BY CONSTRAINT_NAME]
+2026-04-21T17:46:05.177+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT INDEX_NAME FROM USER_INDEXES ORDER BY INDEX_NAME]
+2026-04-21T17:46:05.215+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT VIEW_NAME FROM USER_VIEWS ORDER BY VIEW_NAME]
+2026-04-21T17:46:05.217+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT SEQUENCE_NAME FROM USER_SEQUENCES ORDER BY SEQUENCE_NAME]
+2026-04-21T17:46:05.219+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT TRIGGER_NAME FROM USER_TRIGGERS ORDER BY TRIGGER_NAME]
+2026-04-21T17:46:05.521+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT OBJECT_NAME
+FROM USER_OBJECTS
+WHERE OBJECT_TYPE = 'PROCEDURE'
+  AND STATUS = 'VALID'
+ORDER BY OBJECT_NAME
+]
+2026-04-21T17:46:05.551+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT OBJECT_NAME
+FROM USER_OBJECTS
+WHERE OBJECT_TYPE = 'FUNCTION'
+  AND STATUS = 'VALID'
+ORDER BY OBJECT_NAME
+]
+2026-04-21T17:46:05.553+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT MVIEW_NAME,
+       REFRESH_METHOD,
+       REFRESH_MODE,
+       STALENESS,
+       LAST_REFRESH_DATE
+FROM USER_MVIEWS
+ORDER BY MVIEW_NAME
+]
+2026-04-21T17:46:05.555+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT J.JOB_NAME,
+       J.ENABLED,
+       J.STATE,
+       J.REPEAT_INTERVAL,
+       CAST(J.LAST_START_DATE AS DATE) AS LAST_START_DATE,
+       CAST(J.NEXT_RUN_DATE AS DATE) AS NEXT_RUN_DATE,
+       (
+           SELECT D.STATUS
+           FROM USER_SCHEDULER_JOB_RUN_DETAILS D
+           WHERE D.JOB_NAME = J.JOB_NAME
+             AND D.LOG_ID = (
+                 SELECT MAX(D2.LOG_ID)
+                 FROM USER_SCHEDULER_JOB_RUN_DETAILS D2
+                 WHERE D2.JOB_NAME = J.JOB_NAME
+             )
+       ) AS LAST_RUN_STATUS
+FROM USER_SCHEDULER_JOBS J
+ORDER BY J.JOB_NAME
+]
+2026-04-21T17:46:05.562+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT DISTINCT TABLESPACE_NAME
+FROM USER_TABLES
+WHERE TABLESPACE_NAME IS NOT NULL
+ORDER BY TABLESPACE_NAME
+]
+2026-04-21T17:46:05.574+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT DISTINCT TABLESPACE_NAME
+FROM USER_INDEXES
+WHERE TABLESPACE_NAME IS NOT NULL
+ORDER BY TABLESPACE_NAME
+]
+2026-04-21T17:46:05.589+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT DISTINCT TABLESPACE_NAME
+FROM USER_LOBS
+WHERE TABLESPACE_NAME IS NOT NULL
+ORDER BY TABLESPACE_NAME
+]
+2026-04-21T17:46:05.628+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT c.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE, l.TABLESPACE_NAME
+FROM USER_TAB_COLUMNS c
+JOIN USER_LOBS l
+  ON l.TABLE_NAME = c.TABLE_NAME
+ AND l.COLUMN_NAME = c.COLUMN_NAME
+ORDER BY c.TABLE_NAME, c.COLUMN_NAME
+]
+2026-04-21T17:46:05.640+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT USERNAME
+FROM ALL_USERS
+WHERE USERNAME IN (
+    'CAMPUS_TRADE_APP',
+    'CAMPUS_TRADE_RUNTIME',
+    'CAMPUS_TRADE_READONLY',
+    'CAMPUS_TRADE_AUDITOR'
+)
+ORDER BY USERNAME
+]
+2026-04-21T17:46:05.642+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT ROLE_NAME
+FROM (
+    SELECT 'CAMPUS_TRADE_RUNTIME_ROLE' AS ROLE_NAME FROM DUAL
+    UNION ALL
+    SELECT 'CAMPUS_TRADE_READONLY_ROLE' FROM DUAL
+    UNION ALL
+    SELECT 'CAMPUS_TRADE_AUDIT_ROLE' FROM DUAL
+)
+WHERE EXISTS (
+    SELECT 1
+    FROM USER_TAB_PRIVS_MADE
+    WHERE GRANTEE = ROLE_NAME
+)
+ORDER BY ROLE_NAME
+]
+2026-04-21T17:46:05.669+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT GRANTEE, TABLE_NAME, PRIVILEGE
+FROM USER_TAB_PRIVS_MADE
+WHERE GRANTEE IN (
+    'CAMPUS_TRADE_RUNTIME_ROLE',
+    'CAMPUS_TRADE_READONLY_ROLE',
+    'CAMPUS_TRADE_AUDIT_ROLE'
+)
+ORDER BY GRANTEE, TABLE_NAME, PRIVILEGE
+]
+2026-04-21T17:46:05.682+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT COUNT(1) FROM BUSINESS_AUDIT_LOG]
+2026-04-21T17:46:05.684+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT *
+FROM (
+    SELECT AUDIT_ID,
+           ENTITY_TYPE,
+           ENTITY_KEY,
+           ACTION_TYPE,
+           DB_USER_NAME,
+           CLIENT_IDENTIFIER,
+           MODULE_NAME,
+           CHANGED_AT,
+           DBMS_LOB.SUBSTR(OLD_DATA, 260, 1) AS OLD_DATA_PREVIEW,
+           DBMS_LOB.SUBSTR(NEW_DATA, 260, 1) AS NEW_DATA_PREVIEW,
+           REMARK
+    FROM BUSINESS_AUDIT_LOG
+    ORDER BY CHANGED_AT DESC, AUDIT_ID DESC
+)
+WHERE ROWNUM <= 8
+]
+2026-04-21T17:46:05.702+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT MIN(PRODUCT_ID) FROM PRODUCT]
+2026-04-21T17:46:05.703+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
+2026-04-21T17:46:05.703+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT FN_PRODUCT_AVAILABLE_QTY(?) FROM DUAL]
+2026-04-21T17:46:05.705+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT MIN(USER_ID) FROM USER_INFO]
+2026-04-21T17:46:05.708+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : Added declared parameter for [user_total_trade]: uid
+2026-04-21T17:46:05.709+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : Added declared parameter for [user_total_trade]: total
+2026-04-21T17:46:05.711+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : JdbcCall call not compiled before execution - invoking compile
+2026-04-21T17:46:05.714+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.j.c.m.CallMetaDataProviderFactory    : Using org.springframework.jdbc.core.metadata.OracleCallMetaDataProvider
+2026-04-21T17:46:05.715+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : Compiled stored procedure. Call string is [{call USER_TOTAL_TRADE(?, ?)}]
+2026-04-21T17:46:05.716+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : SqlCall for procedure [user_total_trade] compiled
+2026-04-21T17:46:05.717+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.j.core.metadata.CallMetaDataContext  : Matching [uid] with [uid]
+2026-04-21T17:46:05.717+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.j.core.metadata.CallMetaDataContext  : Found match for [uid]
+2026-04-21T17:46:05.717+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : The following parameters are used for call {call USER_TOTAL_TRADE(?, ?)} with {uid=96}
+2026-04-21T17:46:05.719+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : 1: uid, SQL type 2, type name null, parameter class [org.springframework.jdbc.core.SqlParameter]
+2026-04-21T17:46:05.719+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.simple.SimpleJdbcCall      : 2: total, SQL type 2, type name null, parameter class [org.springframework.jdbc.core.SqlOutParameter]
+2026-04-21T17:46:05.720+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Calling stored procedure [{call USER_TOTAL_TRADE(?, ?)}]
+2026-04-21T17:46:05.722+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT PRODUCT_ID, PRODUCT_NAME, SALES
+FROM HOT_PRODUCTS
+ORDER BY SALES DESC, PRODUCT_ID DESC
+]
+2026-04-21T17:46:05.725+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT COUNT(1) FROM MV_USER_TRADE_SNAPSHOT]
+2026-04-21T17:46:05.727+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT *
+FROM (
+    SELECT USER_ID,
+           USERNAME,
+           TOTAL_TRADE_AMOUNT,
+           BUYER_ORDER_COUNT,
+           COMPLETED_ORDER_COUNT,
+           SELLER_ORDER_COUNT,
+           PUBLISHED_PRODUCT_COUNT
+    FROM MV_USER_TRADE_SNAPSHOT
+    ORDER BY TOTAL_TRADE_AMOUNT DESC, USER_ID ASC
+)
+WHERE ROWNUM <= 5
+]
+2026-04-21T17:46:05.738+08:00 DEBUG 16264 --- [io-18081-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-04-21T17:46:05.771+08:00 DEBUG 16264 --- [io-18081-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Writing [OracleFeatureStatus[connectionUser=ConnectionUserView[currentSchemaUser=CAMPUS_TRADE_APP, expectedSc (truncated)...]
+2026-04-21T17:46:05.784+08:00 DEBUG 16264 --- [io-18081-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 200 OK

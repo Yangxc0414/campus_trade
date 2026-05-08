@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120">
+  <rect width="160" height="120" fill="#f3efe4"/>
+  <rect x="16" y="24" width="128" height="72" rx="12" fill="#2d3a4a"/>
+  <circle cx="80" cy="60" r="24" fill="#8fb9d6"/>
+  <circle cx="80" cy="60" r="12" fill="#2d3a4a"/>
+  <text x="80" y="108" font-size="12" text-anchor="middle" fill="#2d3a4a">used camera</text>
+</svg>

@@ -33,11 +33,12 @@ public class ProductController {
     public List<ProductDtos.ProductCard> list(@RequestParam(required = false) String keyword,
                                               @RequestParam(required = false) Long categoryId,
                                               @RequestParam(required = false) String status,
+                                              @RequestParam(required = false) String listingType,
                                               @RequestParam(required = false) String sortBy,
                                               @RequestParam(required = false) String sortDir,
                                               @RequestParam(defaultValue = "false") boolean mine,
                                               @AuthenticationPrincipal UserInfo currentUser) {
-        return productService.listProducts(keyword, categoryId, status, mine, currentUser, sortBy, sortDir);
+        return productService.listProducts(keyword, categoryId, status, listingType, mine, currentUser, sortBy, sortDir);
     }
 
     @GetMapping("/pending")

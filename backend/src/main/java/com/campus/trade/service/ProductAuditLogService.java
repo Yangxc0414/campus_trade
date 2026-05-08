@@ -35,7 +35,7 @@ public class ProductAuditLogService {
     }
 
     public List<ProductDtos.ProductAuditLogView> listLogs(Long productId) {
-        return productAuditLogRepository.findByProductProductIdOrderByCreateTimeAsc(productId)
+        return productAuditLogRepository.findByProductProductIdOrderByCreateTimeAscLogIdAsc(productId)
             .stream()
             .map(this::toView)
             .toList();

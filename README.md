@@ -17,6 +17,7 @@
 - 用户注册、登录、JWT 鉴权
 - 用户资料修改、密码修改
 - 商品发布、编辑、下架、搜索、分类筛选、图片上传
+- 支持发布单件商品或多件同款商品，按锁定库存和已成交数量自动判断是否售罄
 - 管理员商品审核、商品状态调整
 - 订单创建、支付、取消、完成
 - 商品评价、卖家评分
@@ -31,6 +32,7 @@
 业务相关存储已统一落库，当前不再只有“结果状态”，还会保存关键过程数据：
 
 - `PRODUCT.PRODUCT_IMAGE`：商品图片，`BLOB`
+- `PRODUCT.TOTAL_QUANTITY / SOLD_QUANTITY / RESERVED_QUANTITY`：商品总库存、已成交数量、已锁定数量
 - `USER_SESSION`：登录会话、失效原因、设备信息、IP
 - `PRODUCT_AUDIT_LOG`：商品审核和状态流转历史
 - `ORDER_STATUS_LOG`：订单创建、支付、取消、完成历史
@@ -55,7 +57,7 @@
 - 业务表：`USER_INFO`、`CATEGORY`、`PRODUCT`、`ORDERS`、`ORDER_ITEM`、`REVIEW`、`REPORT`
 - 新增表：`USER_SESSION`、`PRODUCT_AUDIT_LOG`、`ORDER_STATUS_LOG`、`SYSTEM_NOTICE`
 - 序列：主业务表和新增日志/公告/会话表全部使用 Oracle 序列
-- 触发器：主键自动赋值、`TRG_PRODUCT_SOLD`
+- 触发器：主键自动赋值
 - 视图：`HOT_PRODUCTS`
 - 存储过程：`USER_TOTAL_TRADE`
 - 索引：商品、订单、举报、会话、审核日志、订单日志、公告状态等索引
@@ -112,6 +114,7 @@ VITE_API_BASE_URL=http://localhost:8080/api
 - 举报状态与 Oracle 脚本约束完全一致：待处理 / 已处理 / 已驳回
 - 订单状态与 Oracle 脚本约束完全一致：待支付 / 已支付 / 已完成 / 已取消
 - 商品图片使用 Oracle `BLOB`
+- 商品库存按 Oracle 字段 `TOTAL_QUANTITY / SOLD_QUANTITY / RESERVED_QUANTITY` 管理，单件商品完成交易后变为已售，多件商品按累计成交量售罄
 - 公告内容使用 Oracle `CLOB`
 - 会话、审核历史、订单历史均以数据库为准
 

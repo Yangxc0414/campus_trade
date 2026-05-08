@@ -43,7 +43,7 @@ public class OrderStatusLogService {
             return Collections.emptyMap();
         }
         Map<Long, List<OrderDtos.OrderStatusLogView>> grouped = new LinkedHashMap<>();
-        orderStatusLogRepository.findByOrderOrderIdInOrderByCreateTimeAsc(orderIds)
+        orderStatusLogRepository.findByOrderOrderIdInOrderByCreateTimeAscLogIdAsc(orderIds)
             .forEach(log -> grouped.computeIfAbsent(log.getOrder().getOrderId(), key -> new ArrayList<>()).add(toView(log)));
         return grouped;
     }

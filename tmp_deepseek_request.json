@@ -1,0 +1,8 @@
+{
+  "model": "deepseek-chat",
+  "response_format": { "type": "json_object" },
+  "messages": [
+    { "role": "system", "content": "Return JSON only with fields ok and message." },
+    { "role": "user", "content": "Say the API call works." }
+  ]
+}

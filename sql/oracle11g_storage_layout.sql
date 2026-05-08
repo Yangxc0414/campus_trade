@@ -1,0 +1,32 @@
+SET VERIFY OFF;
+WHENEVER SQLERROR EXIT SQL.SQLCODE;
+
+DEFINE DATA_TS = CAMPUS_TRADE_DATA
+DEFINE INDEX_TS = CAMPUS_TRADE_IDX
+DEFINE LOB_TS = CAMPUS_TRADE_LOB
+
+PROMPT ==================================================
+PROMPT Rebuilding indexes into &&INDEX_TS
+PROMPT Moving large objects into &&LOB_TS
+PROMPT ==================================================
+
+DECLARE
+BEGIN
+    FOR rec IN (
+        SELECT INDEX_NAME
+          FROM USER_INDEXES
+         WHERE INDEX_TYPE = 'NORMAL'
+    ) LOOP
+        EXECUTE IMMEDIATE 'ALTER INDEX ' || rec.INDEX_NAME || ' REBUILD TABLESPACE &&INDEX_TS';
+    END LOOP;
+END;
+/
+
+ALTER TABLE PRODUCT MOVE LOB (PRODUCT_IMAGE) STORE AS (TABLESPACE &&LOB_TS);
+ALTER TABLE SYSTEM_NOTICE MOVE LOB (CONTENT) STORE AS (TABLESPACE &&LOB_TS);
+ALTER TABLE BUSINESS_AUDIT_LOG MOVE LOB (OLD_DATA) STORE AS (TABLESPACE &&LOB_TS);
+ALTER TABLE BUSINESS_AUDIT_LOG MOVE LOB (NEW_DATA) STORE AS (TABLESPACE &&LOB_TS);
+
+PROMPT ==================================================
+PROMPT Storage layout migration completed.
+PROMPT ==================================================

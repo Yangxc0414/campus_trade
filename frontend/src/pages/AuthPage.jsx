@@ -4,6 +4,12 @@ import { request } from '../api/client'
 import FeedbackNotice from '../components/FeedbackNotice'
 import { useAuth } from '../context/auth-context'
 
+const PHONE_REGEX = /^1[3-9]\d{9}$/
+
+function normalizePhoneInput(value) {
+  return value.replace(/\D/g, '').slice(0, 11)
+}
+
 export default function AuthPage() {
   const [mode, setMode] = useState('login')
   const [form, setForm] = useState({
@@ -26,7 +32,10 @@ export default function AuthPage() {
 
   const handleChange = (event) => {
     const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
+    setForm((current) => ({
+      ...current,
+      [name]: name === 'phone' ? normalizePhoneInput(value) : value,
+    }))
   }
 
   const switchMode = (nextMode) => {
@@ -37,7 +46,7 @@ export default function AuthPage() {
   const isFormReady =
     form.username.trim() &&
     form.password.trim() &&
-    (mode === 'login' || (form.email.trim() && form.phone.trim()))
+    (mode === 'login' || (form.email.trim() && PHONE_REGEX.test(form.phone)))
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -50,6 +59,11 @@ export default function AuthPage() {
     setFeedback({ type: '', text: '' })
 
     try {
+      if (mode === 'register' && !PHONE_REGEX.test(form.phone)) {
+        setFeedback({ type: 'danger', text: '请输入正确的 11 位手机号' })
+        return
+      }
+
       const path = mode === 'login' ? '/auth/login' : '/auth/register'
       const payload =
         mode === 'login'
@@ -98,7 +112,7 @@ export default function AuthPage() {
         </div>
         <div className="auth-tip-row">
           <span className="summary-pill">管理员：admin / 123456</span>
-          <span className="summary-pill">普通用户：student / 123456</span>
+          <span className="summary-pill">普通用户：张同学 / 123456</span>
         </div>
       </div>
 
@@ -154,8 +168,11 @@ export default function AuthPage() {
                 手机号
                 <input
                   autoComplete="tel"
+                  inputMode="tel"
+                  maxLength="11"
                   name="phone"
                   onChange={handleChange}
+                  pattern="1[3-9]\d{9}"
                   placeholder="例如 13800000000"
                   value={form.phone}
                 />
