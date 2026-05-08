@@ -8,6 +8,13 @@ frontend/*.local
 backend/target/
 backend/*.log
 backend/*.log.*
+backend/*.out
+backend/*.err
+backend/*.pid
+backend/tmp-*.out
+backend/tmp-*.err
+backend/smoke-*.out
+backend/smoke-*.err
 
 # Editors / OS
 .idea/
