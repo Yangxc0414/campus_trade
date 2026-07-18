@@ -1,30 +1,66 @@
-# Frontend
+# Dependencies
+node_modules/
 frontend/node_modules/
+
+# Build outputs
 frontend/dist/
-frontend/dist-ssr/
-frontend/*.local
-
-# Backend
+frontend/build/
 backend/target/
-backend/*.log
-backend/*.log.*
-backend/*.out
-backend/*.err
-backend/*.pid
-backend/tmp-*.out
-backend/tmp-*.err
-backend/smoke-*.out
-backend/smoke-*.err
 
-# Editors / OS
-.idea/
+# IDE
 .vscode/
+.idea/
+*.iml
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Local environment / secrets
-.env
-.env.*
+# Logs
+*.log
+*.err
+*.out
+*.pid
 
-# Temporary screenshots and captures created during UI checks
-hero-*.png
+# Temporary files
+tmp_*
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Screenshots
+screenshot-*.png
+layout-*-*.png
+product-*.png
+reputation-*.png
+
+# Backup files
+*.bak
+*.backup
+
+# Test results
+test-results/
+
+# Generated reports
+generate_report.py
+
+# CPolar
+cpolar-*.err
+cpolar-*.out
+cpolar-*.pid
+
+# Java
+*.class
+*.jar
+*.war
+
+# Database
+*.db
+*.sqlite
+
+# Uploads
+uploads/
